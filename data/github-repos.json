@@ -1,13 +1,21 @@
 {
-  "generatedAt": "2026-11-15T05:03:11.917Z",
+  "generatedAt": "2026-11-22T05:23:01.715Z",
   "repos": [
+    {
+      "name": "TreasureHunt_Qt_Starter",
+      "description": "Educational Qt Widgets treasure hunt game starter for CSCE 1001",
+      "html_url": "https://github.com/Ramez-Ibrahim/TreasureHunt_Qt_Starter",
+      "language": "C++",
+      "stargazers_count": 0,
+      "pushed_at": "2026-11-19T08:52:28Z"
+    },
     {
       "name": "ramez-ibrahim.github.io",
       "description": null,
       "html_url": "https://github.com/Ramez-Ibrahim/ramez-ibrahim.github.io",
       "language": "JavaScript",
       "stargazers_count": 0,
-      "pushed_at": "2026-11-08T04:43:50Z"
+      "pushed_at": "2026-11-15T05:03:13Z"
     },
     {
       "name": "CSCE-1001",
@@ -163,10 +171,11 @@
     }
   ],
   "languageTotals": {
+    "C++": 19243,
+    "QMake": 146,
     "JavaScript": 754059,
     "CSS": 242911,
     "HTML": 185495,
-    "C++": 6904,
     "Python": 42857,
     "C": 4793
   }
