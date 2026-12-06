@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T05:53:18.292Z",
+  "generatedAt": "2026-12-06T06:02:02.054Z",
   "repos": [
     {
       "name": "TreasureHunt_Qt_Starter",
@@ -15,7 +15,7 @@
       "html_url": "https://github.com/Ramez-Ibrahim/ramez-ibrahim.github.io",
       "language": "JavaScript",
       "stargazers_count": 0,
-      "pushed_at": "2026-11-22T05:23:03Z"
+      "pushed_at": "2026-11-29T05:53:19Z"
     },
     {
       "name": "CSCE-1001",
@@ -23,7 +23,7 @@
       "html_url": "https://github.com/Ramez-Ibrahim/CSCE-1001",
       "language": "C++",
       "stargazers_count": 0,
-      "pushed_at": "2026-10-12T06:43:33Z"
+      "pushed_at": "2026-12-05T12:20:24Z"
     },
     {
       "name": "Calendar",
@@ -171,7 +171,7 @@
     }
   ],
   "languageTotals": {
-    "C++": 19243,
+    "C++": 30482,
     "QMake": 146,
     "JavaScript": 754059,
     "CSS": 242911,
