@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-12-08T14:01:28.992Z",
+  "generatedAt": "2026-12-13T11:54:34.545Z",
   "repos": [
+    {
+      "name": "F1",
+      "description": null,
+      "html_url": "https://github.com/Ramez-Ibrahim/F1",
+      "language": "Python",
+      "stargazers_count": 0,
+      "pushed_at": "2026-12-08T13:44:04Z"
+    },
     {
       "name": "TreasureHunt_Qt_Starter",
       "description": "Educational Qt Widgets treasure hunt game starter for CSCE 1001",
@@ -15,7 +23,7 @@
       "html_url": "https://github.com/Ramez-Ibrahim/ramez-ibrahim.github.io",
       "language": "JavaScript",
       "stargazers_count": 0,
-      "pushed_at": "2026-12-08T14:01:10Z"
+      "pushed_at": "2026-12-08T14:01:30Z"
     },
     {
       "name": "CSCE-1001",
@@ -32,14 +40,6 @@
       "language": "HTML",
       "stargazers_count": 2,
       "pushed_at": "2026-12-08T13:43:40Z"
-    },
-    {
-      "name": "F1",
-      "description": null,
-      "html_url": "https://github.com/Ramez-Ibrahim/F1",
-      "language": null,
-      "stargazers_count": 0,
-      "pushed_at": "2026-12-08T13:44:04Z"
     },
     {
       "name": "Calculator",
@@ -171,12 +171,12 @@
     }
   ],
   "languageTotals": {
+    "Python": 42849,
     "C++": 30482,
     "QMake": 146,
-    "JavaScript": 754059,
+    "JavaScript": 753716,
     "CSS": 242911,
-    "HTML": 185495,
-    "Python": 42857,
+    "HTML": 185385,
     "C": 4793
   }
 }
