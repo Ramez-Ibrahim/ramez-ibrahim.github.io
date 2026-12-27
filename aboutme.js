@@ -303,6 +303,112 @@ function renderFeaturedRepos() {
     });
 }
 
+// --- Hobbies: F1 Card — lights out & away we go! ---
+function initFeaturedF1Card() {
+  const card = document.querySelector('.hobby-card--f1');
+  if (!card) return;
+
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const lights = card.querySelectorAll('.f1-light');
+
+  let timers = [];
+  let isPlaying = false;
+
+  function clearTimers() {
+    timers.forEach(clearTimeout);
+    timers = [];
+  }
+
+  function setPressed(pressed) {
+    card.setAttribute('aria-pressed', String(pressed));
+  }
+
+  function resetAll() {
+    clearTimers();
+    isPlaying = false;
+    card.classList.remove('play');
+    card.classList.remove('go');
+    lights.forEach(l => l.classList.remove('on'));
+    setPressed(false);
+  }
+
+  // Reduced motion: land on the finished grid immediately, no light sequence.
+  function playStatic() {
+    if (isPlaying) return;
+    isPlaying = true;
+    card.classList.add('play', 'go');
+    setPressed(true);
+  }
+
+  function play() {
+    if (isPlaying) return;
+    isPlaying = true;
+    card.classList.add('play');
+    setPressed(true);
+
+    // Phase 1: Bottom-row lights mount per column
+    const cols = 5;
+    const gap = 500;
+    for (let c = 0; c < cols; c++) {
+      timers.push(setTimeout(() => {
+        lights[c + cols].classList.add('on');
+      }, c * gap));
+    }
+
+    // Phase 2: Hold all-lit 1.2s, then all out simultaneously
+    const lastLightTime = (cols - 1) * gap;
+    const holdDuration = 1200;
+    timers.push(setTimeout(() => {
+      lights.forEach(l => l.classList.remove('on'));
+    }, lastLightTime + holdDuration));
+
+    // Phase 3: Cars drive in after lights out
+    timers.push(setTimeout(() => {
+      card.classList.add('go');
+    }, lastLightTime + holdDuration + 150));
+  }
+
+  const start = () => (motionQuery.matches ? playStatic() : play());
+  const stop = () => resetAll();
+
+  // Pointer devices: hover drives it. mouseenter/mouseleave simply never fire
+  // on touch, so there is no need to gate these behind a (hover: hover) check.
+  card.addEventListener('mouseenter', start);
+  card.addEventListener('mouseleave', stop);
+
+  // Touch: tap to play, tap again to stop
+  card.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (isPlaying) {
+      stop();
+    } else {
+      start();
+    }
+  });
+
+  // Keyboard: the card is role="button", so Enter/Space must activate it
+  card.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (isPlaying) {
+      stop();
+    } else {
+      start();
+    }
+  });
+
+  // Close on outside click
+  document.addEventListener('click', (e) => {
+    if (!card.contains(e.target)) stop();
+  });
+
+  // Close on Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') stop();
+  });
+}
+
 // --- Main Execution after DOM is loaded ---
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -342,6 +448,9 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   // Call the function to start loading the images
   loadMentorProfilePictures();
+
+  // Init playful F1 featured card
+  initFeaturedF1Card();
 
   // Render top languages from the generated data file
   renderTopLanguages();

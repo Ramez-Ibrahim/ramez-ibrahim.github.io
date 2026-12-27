@@ -274,7 +274,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }, { threshold: 0.1 });
 
-  document.querySelectorAll('.square, .mentor-card').forEach(el => scrollObserver.observe(el));
+  document.querySelectorAll('.square, .mentor-card, .hobby-card, .now-card').forEach(el => scrollObserver.observe(el));
 
   updateCertificationTitleTooltips();
   window.addEventListener("resize", scheduleCertificationTitleTooltipUpdate);

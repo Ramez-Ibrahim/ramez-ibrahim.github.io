@@ -766,6 +766,709 @@ p {
 /* END: New Career & Contributions Section Styles       */
 /* ==================================================== */
 
+/* ==================================================== */
+/* START: Hobbies & Interests — Uniform Icon Triplet     */
+/* ==================================================== */
+.hobbies-section {
+  padding: 20px;
+  margin-bottom: 10px;
+}
+.hobbies-section h2 {
+  padding: 18px 0;
+  margin: 0 0 12px 0;
+  font-size: clamp(30px, 4.5vw, 42px);
+  line-height: 1.15;
+}
+.hobbies-subtitle {
+  text-align: center;
+  font-size: 16px;
+  opacity: 0.65;
+  margin: 0 auto 26px auto;
+  max-width: 560px;
+  line-height: 1.5;
+}
+.hobbies-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Per-hobby accent — drives the top bar, icon gradient and focus ring */
+.hobby-card--gym {
+  --hobby-accent-a: #ff512f;
+  --hobby-accent-b: #dd2476;
+}
+.hobby-card--f1 {
+  --hobby-accent-a: #15151e;
+  --hobby-accent-b: #e10600;
+}
+.hobby-card--stocks {
+  --hobby-accent-a: #00b894;
+  --hobby-accent-b: #00897b;
+}
+
+.hobby-card {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 16px 0 rgba(31, 38, 135, 0.15);
+  border-radius: 24px;
+  padding: 32px 26px 28px;
+  min-height: 300px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.35s ease,
+              background-color 0.35s ease;
+  opacity: 0;
+  transform: translateY(30px);
+}
+.hobby-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.hobby-card:focus {
+  outline: none;
+}
+.hobby-card:focus-visible {
+  outline: 2px solid var(--hobby-accent-b);
+  outline-offset: 3px;
+}
+
+.hobby-icon {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  color: white;
+  margin-bottom: 18px;
+  background: linear-gradient(135deg, var(--hobby-accent-a), var(--hobby-accent-b));
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.hobby-title {
+  margin: 0 0 8px 0;
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.hobby-tagline {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.45;
+  opacity: 0.72;
+  max-width: 24ch;
+}
+.hobby-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14%;
+  right: 14%;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--hobby-accent-a), var(--hobby-accent-b));
+  opacity: 0.9;
+}
+
+/* Hover is pointer-only — touch devices would otherwise stick on these states */
+@media (hover: hover) {
+  .hobby-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px 0 rgba(31, 38, 135, 0.20);
+    background: rgba(255, 255, 255, 0.58);
+  }
+  .hobby-card:hover .hobby-icon {
+    transform: scale(1.08) rotate(-3deg);
+  }
+  .hobby-card:hover .hobby-tagline {
+    opacity: 1;
+  }
+}
+/* ==================================================== */
+/* F1 Card — Lights out & away we go!                  */
+/* ==================================================== */
+.hobby-card--f1 {
+  cursor: pointer;
+}
+
+/* ==================================================== */
+/* F1 Stage Overlay                                     */
+/* ==================================================== */
+.f1-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 24px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  /* Gantry pinned top, cars centred, captions pinned bottom — so the stage
+     survives any card height instead of relying on hard-coded offsets. */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 0 16px;
+  box-sizing: border-box;
+}
+.hobby-card--f1:hover .f1-stage,
+.hobby-card--f1.play .f1-stage {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Soften the resting content rather than wiping it out */
+.hobby-card--f1:hover > .hobby-icon,
+.hobby-card--f1:hover > .hobby-title,
+.hobby-card--f1:hover > .hobby-tagline,
+.hobby-card--f1.play > .hobby-icon,
+.hobby-card--f1.play > .hobby-title,
+.hobby-card--f1.play > .hobby-tagline {
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* ==================================================== */
+/* Gantry — Starting Lights                            */
+/* ==================================================== */
+.f1-gantry {
+  flex: 0 0 auto;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.f1-gantry-bar {
+  width: 110px;
+  height: 18px;
+  background: linear-gradient(180deg, #3a3a3a 0%, #222 100%);
+  border-radius: 4px 4px 0 0;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05);
+  border: 1px solid #444;
+}
+
+.f1-lights {
+  display: grid;
+  grid-template-columns: repeat(5, 14px);
+  grid-template-rows: repeat(2, 14px);
+  gap: 6px;
+  padding: 8px 14px;
+  background: linear-gradient(180deg, #1a1a1a 0%, #111 100%);
+  border: 1px solid #333;
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.6);
+}
+
+.f1-light {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.10);
+  border: 1.5px solid rgba(225, 6, 0, 0.25);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+  transition: background 0.1s, box-shadow 0.1s, border-color 0.1s;
+}
+
+/* JS adds .on class per light */
+.f1-light.on {
+  background: #e10600;
+  border-color: #ff3333;
+  box-shadow: 0 0 12px rgba(225,6,0,0.9), 0 0 28px rgba(225,6,0,0.5), inset 0 1px 2px rgba(255,255,255,0.3);
+}
+
+/* ==================================================== */
+/* Track & Road                                         */
+/* ==================================================== */
+.f1-track {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  /* Reserve room below the cars for the road line and the captions */
+  padding: 0 0 58px;
+  box-sizing: border-box;
+}
+
+.f1-road-line {
+  position: absolute;
+  bottom: 34px;
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 1px;
+  opacity: 0;
+  transition: opacity 0.5s ease 0.3s;
+}
+.hobby-card--f1.go .f1-road-line {
+  opacity: 1;
+}
+
+/* ==================================================== */
+/* Cars                                                 */
+/* ==================================================== */
+.f1-car-lineup {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 2;
+}
+
+.f1-car {
+  flex: 0 0 auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  line-height: 0;
+}
+
+/* Fixed box so the two photos read as a matched pair regardless of source ratio */
+.f1-car img {
+  display: block;
+  width: 84px;
+  height: 56px;
+  object-fit: cover;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.15));
+}
+
+.f1-car--left {
+  transform: translateX(-160%);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.f1-car--right {
+  transform: translateX(160%);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* .go added by JS after lights out */
+.go .f1-car--left {
+  transform: translateX(0);
+}
+.go .f1-car--right {
+  transform: translateX(0);
+}
+
+/* ==================================================== */
+/* Captions                                             */
+/* ==================================================== */
+.f1-captions {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  width: 100%;
+  padding: 0 24px;
+  box-sizing: border-box;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease 0.4s, transform 0.5s ease 0.4s;
+}
+.go .f1-captions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.f1-caption {
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: rgba(0, 0, 0, 0.7);
+  white-space: nowrap;
+}
+.f1-caption strong {
+  font-weight: 700;
+}
+.f1-caption--left {
+  color: #b80500;
+}
+.f1-caption--right {
+  color: rgba(0, 0, 0, 0.55);
+}
+
+/* ==================================================== */
+/* Dark Mode Adjustments                                */
+/* ==================================================== */
+/* Brighter accents so the icon gradients and focus rings stay legible on dark */
+.dark .hobby-card--gym {
+  --hobby-accent-a: #ff6b4a;
+  --hobby-accent-b: #e94b8a;
+}
+.dark .hobby-card--f1 {
+  --hobby-accent-a: #2a2a33;
+  --hobby-accent-b: #ff2d1f;
+}
+.dark .hobby-card--stocks {
+  --hobby-accent-a: #2ee6b8;
+  --hobby-accent-b: #26a69a;
+}
+.dark .f1-stage {
+  background: rgba(0, 0, 0, 0.02);
+}
+.dark .f1-gantry-bar {
+  background: linear-gradient(180deg, #2a2a2a 0%, #181818 100%);
+  border-color: #333;
+}
+.dark .f1-light {
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255, 77, 77, 0.25);
+}
+.dark .f1-light.on {
+  background: #ff4d4d;
+  border-color: #ff6b6b;
+  box-shadow: 0 0 12px rgba(255,77,77,0.9), 0 0 28px rgba(255,77,77,0.5);
+}
+.dark .f1-caption {
+  color: rgba(255, 255, 255, 0.6);
+}
+.dark .f1-caption--right {
+  color: rgba(255, 255, 255, 0.55);
+}
+.dark .f1-caption--left {
+  color: #ff4d4d;
+}
+.dark .f1-road-line {
+  background: rgba(255, 255, 255, 0.10);
+}
+.dark .f1-car img {
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.35));
+}
+.dark .hobby-card {
+  background: rgba(71, 71, 71, 0.30);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.20);
+}
+@media (hover: hover) {
+  .dark .hobby-card:hover {
+    background: rgba(71, 71, 71, 0.50);
+    box-shadow: 0 14px 28px 0 rgba(0, 0, 0, 0.30);
+  }
+}
+
+/* ================= Now Section ================= */
+.now-section {
+  padding: 20px;
+  margin-bottom: 40px;
+}
+.now-card {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 28px 32px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease;
+}
+.now-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.now-intro {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0 0 18px 0;
+  text-align: center;
+}
+.now-intro span {
+  background: linear-gradient(135deg, rgb(0, 119, 255), rgb(175, 119, 227));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.dark .now-intro span {
+  background: linear-gradient(135deg, rgb(105, 229, 235), rgb(175, 119, 227));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.now-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.now-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  text-align: left;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.now-list li:hover {
+  transform: translateX(4px);
+  background: rgba(255, 255, 255, 0.65);
+}
+.now-list li i {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+  color: white;
+}
+.now-list li:nth-child(1) i {
+  background: rgb(0, 119, 255);
+}
+.now-list li:nth-child(2) i {
+  background: linear-gradient(135deg, #ff512f, #dd2476);
+}
+.now-list li:nth-child(3) i {
+  background: linear-gradient(135deg, #00b894, #00897b);
+}
+.now-meta {
+  text-align: center;
+  font-size: 13px;
+  opacity: 0.62;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1.4;
+}
+.dark .now-card {
+  background: rgba(71, 71, 71, 0.30);
+  border-color: rgba(255, 255, 255, 0.10);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.20);
+}
+.dark .now-list li {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.dark .now-list li:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hobby-card,
+  .hobby-icon,
+  .hobby-tagline,
+  .now-card,
+  .now-list li,
+  .f1-stage,
+  .f1-light,
+  .f1-car,
+  .f1-caption,
+  .f1-captions,
+  .f1-road-line,
+  .f1-gantry {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+/* Hobbies responsive */
+@media only screen and (max-width: 992px) {
+  .hobbies-grid {
+    max-width: 760px;
+    gap: 20px;
+  }
+  .hobby-card {
+    padding: 28px 20px 24px;
+    min-height: 280px;
+  }
+  .hobby-icon {
+    width: 76px;
+    height: 76px;
+    font-size: 31px;
+    margin-bottom: 15px;
+  }
+  .hobby-title {
+    font-size: 21px;
+  }
+  .f1-stage {
+    padding: 14px 0 14px;
+  }
+  .f1-track {
+    padding-bottom: 52px;
+  }
+  .f1-road-line {
+    bottom: 30px;
+  }
+  .f1-car img {
+    width: 76px;
+    height: 50px;
+  }
+}
+@media only screen and (max-width: 768px) {
+  .hobbies-section {
+    padding: 15px;
+  }
+  .hobbies-subtitle {
+    font-size: 15px;
+    margin-bottom: 22px;
+  }
+  .hobbies-grid {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+    gap: 18px;
+  }
+  .hobby-card {
+    padding: 28px 22px 24px;
+    min-height: 0;
+  }
+  .hobby-icon {
+    width: 76px;
+    height: 76px;
+    font-size: 30px;
+  }
+  .hobby-title {
+    font-size: 20px;
+  }
+  .hobby-tagline {
+    font-size: 14px;
+  }
+  .now-section {
+    padding: 15px;
+  }
+  .now-card {
+    padding: 22px 20px;
+  }
+  .now-list li {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+  .now-intro {
+    font-size: 17px;
+  }
+  .f1-car img {
+    width: 72px;
+    height: 48px;
+  }
+  .f1-gantry-bar {
+    width: 96px;
+    height: 15px;
+  }
+  .f1-lights {
+    grid-template-columns: repeat(5, 12px);
+    grid-template-rows: repeat(2, 12px);
+    gap: 5px;
+    padding: 6px 11px;
+  }
+  .f1-light {
+    width: 12px;
+    height: 12px;
+  }
+  .f1-track {
+    padding-bottom: 48px;
+  }
+  .f1-road-line {
+    bottom: 28px;
+  }
+  .f1-captions {
+    gap: 22px;
+  }
+}
+@media only screen and (max-width: 576px) {
+  .hobbies-section {
+    padding: 10px;
+  }
+  .hobbies-subtitle {
+    font-size: 15px;
+  }
+  .now-section {
+    padding: 10px;
+  }
+  .now-card {
+    padding: 20px 16px;
+  }
+  .now-list li {
+    font-size: 14px;
+  }
+}
+@media only screen and (max-width: 420px) {
+  .hobbies-grid {
+    max-width: 100%;
+  }
+  .hobby-card {
+    padding: 24px 16px 20px;
+  }
+  .f1-car img {
+    width: 64px;
+    height: 43px;
+  }
+  .f1-gantry-bar {
+    width: 84px;
+    height: 13px;
+  }
+  .f1-lights {
+    grid-template-columns: repeat(5, 10px);
+    grid-template-rows: repeat(2, 10px);
+    gap: 4px;
+    padding: 5px 8px;
+  }
+  .f1-light {
+    width: 10px;
+    height: 10px;
+  }
+  .f1-track {
+    padding-bottom: 44px;
+  }
+  .f1-road-line {
+    bottom: 26px;
+  }
+  .f1-caption {
+    font-size: 10px;
+  }
+  .f1-captions {
+    gap: 16px;
+  }
+}
+/* ==================================================== */
+/* END: Hobbies & Interests — Uniform Icon Triplet      */
+/* ==================================================== */
+
 
 /* "To Top" Button */
 .to-top2 {
