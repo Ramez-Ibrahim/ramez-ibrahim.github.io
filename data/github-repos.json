@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-12-20T03:50:54.619Z",
+  "generatedAt": "2026-12-27T04:35:18.439Z",
   "repos": [
+    {
+      "name": "BoringNotch-Island",
+      "description": "My compact redesign of Boring Notch for macOS, with a live music waveform, podcast controls, AirPods battery readings and charging animations.",
+      "html_url": "https://github.com/Ramez-Ibrahim/BoringNotch-Island",
+      "language": null,
+      "stargazers_count": 0,
+      "pushed_at": "2026-12-26T21:33:54Z"
+    },
     {
       "name": "F1",
       "description": null,
@@ -23,7 +31,7 @@
       "html_url": "https://github.com/Ramez-Ibrahim/ramez-ibrahim.github.io",
       "language": "JavaScript",
       "stargazers_count": 0,
-      "pushed_at": "2026-12-13T11:54:35Z"
+      "pushed_at": "2026-12-20T03:50:56Z"
     },
     {
       "name": "CSCE-1001",
@@ -171,7 +179,11 @@
     }
   ],
   "languageTotals": {
-    "Python": 42849,
+    "Swift": 701516,
+    "Perl": 7940,
+    "Shell": 2979,
+    "Python": 44511,
+    "Metal": 412,
     "C++": 30482,
     "QMake": 146,
     "JavaScript": 753716,
