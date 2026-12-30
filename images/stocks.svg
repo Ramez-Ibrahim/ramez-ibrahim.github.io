@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="tile" x2=".4" y2="1">
+      <stop stop-color="#217b82"/><stop offset=".55" stop-color="#103f52"/><stop offset="1" stop-color="#0a1e34"/>
+    </linearGradient>
+    <linearGradient id="fill" x2="0" y2="1">
+      <stop stop-color="#47ffbc" stop-opacity=".76"/><stop offset="1" stop-color="#34e7bb" stop-opacity="0"/>
+    </linearGradient>
+    <path id="trend" d="M21 105 48 77 66 89 90 57 105 68 133 37"/>
+  </defs>
+  <rect x="5" y="7" width="150" height="150" rx="36" fill="#08132a"/>
+  <rect x="5" y="3" width="150" height="150" rx="36" fill="url(#tile)"/>
+  <rect x="6" y="4" width="148" height="148" rx="35" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2"/>
+  <path d="M22 46h116M22 79h116M22 112h116M46 22v112M80 22v112M114 22v112" stroke="#b8fff8" stroke-opacity=".18" stroke-width="2"/>
+  <path d="M21 105 48 77 66 89 90 57 105 68 133 37V135H21Z" fill="url(#fill)"/>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="8">
+    <use href="#trend" stroke="#003c40" y="3"/>
+    <use href="#trend" stroke="#85ffcf"/>
+  </g>
+  <circle cx="133" cy="37" r="10" fill="#fff"/>
+  <circle cx="133" cy="37" r="5" fill="#16c594"/>
+</svg>

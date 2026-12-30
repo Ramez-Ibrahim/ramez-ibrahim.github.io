@@ -1,30 +1,10 @@
-// =================================================================
-// About Me Page - Specific JavaScript
-// =================================================================
-
-// --- Robust scroll prevention for mobile menu ---
-// --- GitHub language colors used by the card renderers ---
-
-const githubLanguageColors = {
-  JavaScript: '#f1e05a',
-  TypeScript: '#3178c6',
-  HTML: '#e34c26',
-  CSS: '#563d7c',
-  Python: '#3572A5',
-  Java: '#b07219',
-  C: '#555555',
-  'C++': '#f34b7d',
-  'C#': '#178600',
-  PHP: '#4F5D95',
-  Ruby: '#701516',
-  Swift: '#F05138',
-  Kotlin: '#A97BFF',
-  Go: '#00ADD8',
-  Rust: '#dea584',
-  Shell: '#89e051',
-  Lua: '#000080',
-  Dart: '#00B4AB'
-};
+// A downloaded copy has no HTTP server for the GitHub activity feeds.
+function readActivity(path) {
+  if (location.protocol === 'file:') {
+    return Promise.resolve(new Response(document.getElementById(path).textContent));
+  }
+  return fetch(path, { cache: 'no-cache' });
+}
 
 const languageIcons = {
   JavaScript: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg',
@@ -48,11 +28,17 @@ const languageIcons = {
 };
 
 // --- Shared fetch of the generated repos data file ---
+let reposRequest;
 function fetchReposData() {
-  return fetch('data/github-repos.json').then(response => {
+  const path = 'data/github-repos.json';
+  if (reposRequest) return reposRequest;
+  reposRequest = readActivity(path).then(response => {
     if (!response.ok) throw new Error(`Repos data returned ${response.status}`);
     return response.json();
+  }).catch(() => {
+    return JSON.parse(document.getElementById(path).textContent);
   });
+  return reposRequest;
 }
 
 function renderLanguageBars(totals) {
@@ -138,30 +124,6 @@ function renderTopLanguages() {
     });
 }
 
-// --- Animate a number counting up when its element enters the viewport ---
-function animateStatCount(element, target) {
-  const duration = 1200;
-
-  function tick(start, now) {
-    const progress = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    element.textContent = Math.round(eased * target).toLocaleString();
-    if (progress < 1) requestAnimationFrame(now => tick(start, now));
-  }
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        element.textContent = '0';
-        requestAnimationFrame(now => tick(now, now));
-        observer.disconnect();
-      }
-    });
-  }, { threshold: 0.5 });
-
-  observer.observe(element);
-}
-
 // --- Render Contribution Total & Heatmap from data/github-contributions.json ---
 function renderContributions() {
   const statEl = document.getElementById('stat-contributions');
@@ -169,71 +131,57 @@ function renderContributions() {
   const grid = document.getElementById('heatmap-grid');
   if (!statEl || !totalEl || !grid) return;
 
-  fetch('data/github-contributions.json')
-    .then(response => {
-      if (!response.ok) throw new Error(`Contributions data returned ${response.status}`);
-      return response.json();
-    })
-    .then(data => {
-      if (!data || !Array.isArray(data.weeks) || data.weeks.length === 0) {
-        throw new Error('No contribution data available');
+  watchContributions((data, refreshed) => {
+    const lifetime = data.lifetimeContributions;
+    const lastYear = data.weeks.flat().reduce((sum, day) => sum + day.count, 0);
+    totalEl.textContent = `${lastYear.toLocaleString()} contributions in the last year`;
+    if (refreshed) statEl.dataset.target = "";
+    if (refreshed) statEl.textContent = lifetime.toLocaleString();
+    else animateStatCount(statEl, lifetime);
+
+    // Month label row aligned to week boundaries
+    const labelsRow = document.createElement('div');
+    labelsRow.className = 'heatmap-months';
+    let currentMonth = null;
+    data.weeks.forEach(week => {
+      const day = week.find(d => d && d.date) || week[0];
+      if (!day) return;
+      const month = new Date(day.date + 'T00:00:00').toLocaleString('en-US', { month: 'short' });
+      if (month !== currentMonth) {
+        const label = document.createElement('span');
+        label.className = 'heatmap-month';
+        label.textContent = month;
+        label.style.flexGrow = 1;
+        labelsRow.appendChild(label);
+        currentMonth = month;
+      } else {
+        const last = labelsRow.lastElementChild;
+        last.style.flexGrow = parseFloat(last.style.flexGrow || 1) + 1;
       }
-
-      const lifetime = data.lifetimeContributions !== undefined ? data.lifetimeContributions : data.totalContributions;
-      const lastYear = data.lastYearTotalContributions !== undefined ? data.lastYearTotalContributions : data.totalContributions;
-
-      totalEl.textContent = `${lastYear.toLocaleString()} contributions in the last year`;
-      animateStatCount(statEl, lifetime);
-
-      // Month label row aligned to week boundaries
-      const labelsRow = document.createElement('div');
-      labelsRow.className = 'heatmap-months';
-      let currentMonth = null;
-      data.weeks.forEach(week => {
-        const day = week.find(d => d && d.date) || week[0];
-        if (!day) return;
-        const month = new Date(day.date + 'T00:00:00').toLocaleString('en-US', { month: 'short' });
-        if (month !== currentMonth) {
-          const label = document.createElement('span');
-          label.className = 'heatmap-month';
-          label.textContent = month;
-          label.style.flexGrow = 1;
-          labelsRow.appendChild(label);
-          currentMonth = month;
-        } else {
-          const last = labelsRow.lastElementChild;
-          last.style.flexGrow = parseFloat(last.style.flexGrow || 1) + 1;
-        }
-      });
-
-      // Week columns of day cells
-      const weeksRow = document.createElement('div');
-      weeksRow.className = 'heatmap-weeks';
-      data.weeks.forEach(week => {
-        const col = document.createElement('div');
-        col.className = 'heatmap-week';
-        (week || []).forEach(day => {
-          const cell = document.createElement('span');
-          const level = Math.min(Math.max(day.level, 0), 4);
-          cell.className = `heatmap-day heatmap-day-${level}`;
-          const date = new Date(day.date + 'T00:00:00');
-          const dateLabel = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-          cell.title = day.count > 0 ? `${day.count} contributions on ${dateLabel}` : `No contributions on ${dateLabel}`;
-          col.appendChild(cell);
-        });
-        weeksRow.appendChild(col);
-      });
-
-      grid.innerHTML = '';
-      grid.appendChild(labelsRow);
-      grid.appendChild(weeksRow);
-    })
-    .catch(err => {
-      console.error('Failed to load contributions:', err);
-      statEl.textContent = '—';
-      totalEl.textContent = '';
-      grid.innerHTML = '<p class="langs-status">Could not load contribution data.</p>';
     });
+
+    // Week columns of day cells
+    const weeksRow = document.createElement('div');
+    weeksRow.className = 'heatmap-weeks';
+    data.weeks.forEach(week => {
+      const col = document.createElement('div');
+      col.className = 'heatmap-week';
+      (week || []).forEach(day => {
+        const cell = document.createElement('span');
+        const level = Math.min(Math.max(day.level, 0), 4);
+        cell.className = `heatmap-day heatmap-day-${level}`;
+        const date = new Date(day.date + 'T00:00:00');
+        const dateLabel = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        cell.title = day.count > 0 ? `${day.count} contributions on ${dateLabel}` : `No contributions on ${dateLabel}`;
+        col.appendChild(cell);
+      });
+      weeksRow.appendChild(col);
+    });
+
+    grid.innerHTML = '';
+    grid.appendChild(labelsRow);
+    grid.appendChild(weeksRow);
+  });
 }
 
 // --- Render Featured Repositories from the generated data file ---
@@ -247,53 +195,51 @@ function renderFeaturedRepos() {
         throw new Error('No repositories found');
       }
 
-      const featured = data.repos
-        .sort((a, b) =>
-          (b.stargazers_count - a.stargazers_count) || (new Date(b.pushed_at) - new Date(a.pushed_at))
-        )
-        .slice(0, 3);
+      const repos = new Map(data.repos.map(repo => [repo.name.toLowerCase(), repo]));
+      if (!repos.get('roommate')?.html_url) {
+        const saved = JSON.parse(document.getElementById('data/github-repos.json').textContent);
+        const roomMate = saved.repos.find(repo => repo.name.toLowerCase() === 'roommate');
+        if (roomMate) repos.set('roommate', roomMate);
+      }
+      const notch = repos.get('boringnotch-island');
+      const holdings = repos.get('holdings') || repos.get('holdings-app');
+      const featured = [
+        { ...notch, name: 'Boring Notch', project: 'boring-notch' },
+        { ...holdings, name: 'Holdings', project: 'holdings' },
+        { ...repos.get('roommate'), name: 'RoomMate', project: 'roommate' }
+      ];
 
-      container.innerHTML = '';
+      const icons = new Map([
+        ['Holdings', 'M3 3v18h18M7 16l5-6 4 3 5-8M16 5h5v5'],
+        ['RoomMate', 'M5 7h14q3 0 3 3v8q0 3-3 3H5q-3 0-3-3v-8q0-3 3-3ZM8 7V5q0-2 2-2h4q2 0 2 2v2M7 7v14M17 7v14'],
+        ['Boring Notch', 'M3 18V6q0-2 2-2h14q2 0 2 2v12M9 4v3h6V4M2 18h20l-2 2H4z']
+      ]);
+      const template = document.getElementById('repo-row');
+      container.replaceChildren();
       featured.forEach(repo => {
-        const item = document.createElement('div');
-        item.className = 'repo-item';
+        const item = template.content.firstElementChild.cloneNode(true);
+        item.href = repo.html_url || 'projects.html#' + repo.project;
+        if (repo.description) item.title = repo.description;
+        item.querySelector('.repo-name').textContent = repo.name;
 
-        const name = document.createElement('a');
-        name.className = 'repo-name';
-        name.href = repo.html_url;
-        name.target = '_blank';
-        name.rel = 'noopener noreferrer';
+        const icon = icons.get(repo.name);
+        if (icon) item.querySelector('.repo-icon path').setAttribute('d', icon);
 
-        const icon = document.createElement('i');
-        icon.className = 'fa-solid fa-folder';
-        icon.setAttribute('aria-hidden', 'true');
-        name.appendChild(icon);
-        name.appendChild(document.createTextNode(repo.name));
-
-        const desc = document.createElement('p');
-        desc.className = 'repo-desc';
-        desc.textContent = repo.description || 'No description provided.';
-
-        const meta = document.createElement('div');
-        meta.className = 'repo-meta';
+        const lang = item.querySelector('.repo-lang');
         if (repo.language) {
-          const lang = document.createElement('span');
-          lang.className = 'repo-lang';
-          const dot = document.createElement('span');
-          dot.className = 'repo-lang-dot';
-          dot.style.background = githubLanguageColors[repo.language] || '#8b949e';
-          lang.appendChild(dot);
-          lang.appendChild(document.createTextNode(repo.language));
-          meta.appendChild(lang);
+          lang.textContent = repo.language;
+          lang.style.setProperty('--language', githubLanguageColors[repo.language] || '#8b949e');
+        } else {
+          lang.remove();
         }
-        const stars = document.createElement('span');
-        stars.className = 'repo-stars';
-        stars.textContent = `★ ${repo.stargazers_count}`;
-        meta.appendChild(stars);
-
-        item.appendChild(name);
-        item.appendChild(desc);
-        item.appendChild(meta);
+        const stars = item.querySelector('.repo-stars');
+        if (repo.html_url) {
+          stars.append(String(repo.stargazers_count));
+          stars.setAttribute('aria-label', repo.stargazers_count + (repo.stargazers_count === 1 ? ' star' : ' stars'));
+        } else {
+          stars.textContent = 'View project';
+          item.removeAttribute('target');
+        }
         container.appendChild(item);
       });
     })
@@ -303,154 +249,8 @@ function renderFeaturedRepos() {
     });
 }
 
-// --- Hobbies: F1 Card — lights out & away we go! ---
-function initFeaturedF1Card() {
-  const card = document.querySelector('.hobby-card--f1');
-  if (!card) return;
-
-  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const lights = card.querySelectorAll('.f1-light');
-
-  let timers = [];
-  let isPlaying = false;
-
-  function clearTimers() {
-    timers.forEach(clearTimeout);
-    timers = [];
-  }
-
-  function setPressed(pressed) {
-    card.setAttribute('aria-pressed', String(pressed));
-  }
-
-  function resetAll() {
-    clearTimers();
-    isPlaying = false;
-    card.classList.remove('play');
-    card.classList.remove('go');
-    lights.forEach(l => l.classList.remove('on'));
-    setPressed(false);
-  }
-
-  // Reduced motion: land on the finished grid immediately, no light sequence.
-  function playStatic() {
-    if (isPlaying) return;
-    isPlaying = true;
-    card.classList.add('play', 'go');
-    setPressed(true);
-  }
-
-  function play() {
-    if (isPlaying) return;
-    isPlaying = true;
-    card.classList.add('play');
-    setPressed(true);
-
-    // Phase 1: Bottom-row lights mount per column
-    const cols = 5;
-    const gap = 500;
-    for (let c = 0; c < cols; c++) {
-      timers.push(setTimeout(() => {
-        lights[c + cols].classList.add('on');
-      }, c * gap));
-    }
-
-    // Phase 2: Hold all-lit 1.2s, then all out simultaneously
-    const lastLightTime = (cols - 1) * gap;
-    const holdDuration = 1200;
-    timers.push(setTimeout(() => {
-      lights.forEach(l => l.classList.remove('on'));
-    }, lastLightTime + holdDuration));
-
-    // Phase 3: Cars drive in after lights out
-    timers.push(setTimeout(() => {
-      card.classList.add('go');
-    }, lastLightTime + holdDuration + 150));
-  }
-
-  const start = () => (motionQuery.matches ? playStatic() : play());
-  const stop = () => resetAll();
-
-  // Pointer devices: hover drives it. mouseenter/mouseleave simply never fire
-  // on touch, so there is no need to gate these behind a (hover: hover) check.
-  card.addEventListener('mouseenter', start);
-  card.addEventListener('mouseleave', stop);
-
-  // Touch: tap to play, tap again to stop
-  card.addEventListener('click', (e) => {
-    e.stopPropagation();
-    if (isPlaying) {
-      stop();
-    } else {
-      start();
-    }
-  });
-
-  // Keyboard: the card is role="button", so Enter/Space must activate it
-  card.addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
-    e.preventDefault();
-    e.stopPropagation();
-    if (isPlaying) {
-      stop();
-    } else {
-      start();
-    }
-  });
-
-  // Close on outside click
-  document.addEventListener('click', (e) => {
-    if (!card.contains(e.target)) stop();
-  });
-
-  // Close on Escape
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') stop();
-  });
-}
-
 // --- Main Execution after DOM is loaded ---
 document.addEventListener('DOMContentLoaded', function () {
-
-  // All common functionalities (preloader, hamburger menu, sticky header, dark/light mode, typewriter)
-  // are now handled by scripts.js or are page-specific to index.js/projects.js.
-  // This file now only contains its unique logic.
-
-  // --- Dynamically Load YouTube Profile Pictures ---
-  function loadMentorProfilePictures() {
-    const mentorCards = document.querySelectorAll('.mentor-card[data-yt-username]');
-
-    mentorCards.forEach(card => {
-      const username = card.dataset.ytUsername;
-      const imgElement = card.querySelector('img');
-
-      if (username && imgElement) {
-        // Construct the URL using unavatar.io
-        // The ?fallback=false prevents it from returning a default avatar if not found
-        const avatarUrl = `https://unavatar.io/youtube/${username}?fallback=false`;
-
-        // Create a temporary image to load the new one in the background
-        const tempImg = new Image();
-        tempImg.src = avatarUrl;
-
-        // Once the new image is loaded, replace the old one
-        tempImg.onload = () => {
-          imgElement.src = avatarUrl;
-        };
-
-        // Optional: If the new image fails to load, the console will show an error,
-        // but the original fallback image will remain, which is good UX.
-        tempImg.onerror = () => {
-            console.error(`Could not load profile picture for ${username}`);
-        };
-      }
-    });
-  }
-  // Call the function to start loading the images
-  loadMentorProfilePictures();
-
-  // Init playful F1 featured card
-  initFeaturedF1Card();
 
   // Render top languages from the generated data file
   renderTopLanguages();
@@ -460,4 +260,103 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // Render featured repositories from the generated data file
   renderFeaturedRepos();
+});
+
+
+
+// Only check a small shared version list while the creator section is nearby.
+function watchCreatorPhotos() {
+  const grid = document.querySelector('.mentors-grid');
+  if (!grid || location.protocol === 'file:') return;
+  const photos = [...grid.querySelectorAll('img[data-creator]')];
+  const versions = new Map();
+  let nearby = false;
+  let timer;
+  let checking = false;
+  let nextCheck = 0;
+
+  async function schedule() {
+    clearTimeout(timer);
+    if (!nearby || document.hidden || checking || !navigator.onLine) return;
+    if (Date.now() < nextCheck) {
+      timer = setTimeout(schedule, nextCheck - Date.now());
+      return;
+    }
+    checking = true;
+    nextCheck = Date.now() + 60000;
+    try {
+      const response = await fetch('images/creators/versions.json', {
+        cache: 'no-cache', signal: AbortSignal.timeout(10000)
+      });
+      if (!response.ok) return;
+      const latest = await response.json();
+      await Promise.allSettled(photos.map(async photo => {
+        const name = photo.dataset.creator;
+        const version = latest[name];
+        if (!/^[a-f0-9]{16}$/.test(version) || versions.get(name) === version) return;
+        if (versions.has(name)) {
+          const candidate = new Image();
+          candidate.src = 'images/creators/' + name + '.jpg?v=' + version;
+          await candidate.decode();
+          photo.src = candidate.src;
+        }
+        versions.set(name, version);
+      }));
+    } catch {
+      // Keep the last successful photos until the next check.
+    } finally {
+      checking = false;
+      schedule();
+    }
+  }
+
+  new IntersectionObserver(([entry]) => {
+    nearby = entry.isIntersecting;
+    schedule();
+  }, { rootMargin: '250px' }).observe(grid);
+  document.addEventListener('visibilitychange', schedule);
+  window.addEventListener('online', schedule);
+}
+watchCreatorPhotos();
+
+const bookStack = document.querySelector('.book-stack');
+const bookCovers = bookStack.querySelectorAll('.covers img');
+const bookCaptions = bookStack.querySelectorAll('.book-caption > span');
+let currentBook = 0;
+bookStack.addEventListener('click', () => {
+  currentBook = (currentBook + 1) % bookCovers.length;
+  bookCovers.forEach((cover, index) => {
+    cover.dataset.slot = (index - currentBook + bookCovers.length) % bookCovers.length;
+    bookCaptions[index].hidden = index !== currentBook;
+  });
+});
+
+// Match the static waveform, staggering each bar like an audio meter.
+const waveHeights = [7, 13, 19, 11, 23, 15, 9, 11, 17, 26, 19, 13, 21, 11, 7, 13, 19, 13, 9, 5];
+document.querySelectorAll('.podcasts .wave').forEach(wave => {
+  for (let i = 0; i < 80; i++) {
+    const bar = document.createElement('span');
+    bar.style.transform = 'scaleY(' + waveHeights[i % waveHeights.length] / 26 + ')';
+    bar.style.animationDelay = (i * 37 % 310) + 'ms';
+    bar.style.animationDuration = (1040 + i * 146 % 760) + 'ms';
+    wave.append(bar);
+  }
+});
+
+// Touch and keyboard users can play the flight again without moving focus.
+const rocketCard = document.getElementById('rockets');
+rocketCard.addEventListener('click', () => {
+  rocketCard.classList.add('playing');
+  for (const animation of rocketCard.getAnimations({ subtree: true })) {
+    if (animation instanceof CSSAnimation) animation.currentTime = 0;
+  }
+});
+rocketCard.addEventListener('keydown', event => {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    if (!event.repeat) rocketCard.click();
+  }
+});
+rocketCard.addEventListener('animationend', event => {
+  if (event.animationName === 'caught') rocketCard.classList.remove('playing');
 });

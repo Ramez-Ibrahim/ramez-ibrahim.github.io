@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 320 180">
+ <defs>
+  <linearGradient id="bar" x2="0" y2="1"><stop stop-color="#65718e"/><stop offset=".25" stop-color="#fff"/><stop offset=".5" stop-color="#a6b4ce"/><stop offset=".88" stop-color="#39405c"/><stop offset="1" stop-color="#848fa9"/></linearGradient>
+  <linearGradient id="plate" x2=".15" y2="1"><stop stop-color="#d4ccff"/><stop offset=".25" stop-color="#a999ff"/><stop offset=".6" stop-color="#7052ec"/><stop offset="1" stop-color="#41299b"/></linearGradient>
+  <linearGradient id="rim" x2="1" y2=".4"><stop stop-color="#a796ff"/><stop offset="1" stop-color="#4930ae"/></linearGradient>
+  <pattern id="grip" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0L5 5M5 0L0 5" stroke="#222443" opacity=".25"/></pattern>
+  <g id="disc">
+    <rect x="-19" y="-51" width="38" height="102" rx="15" fill="url(#plate)"/>
+    <ellipse cx="11" rx="12" ry="48" fill="url(#rim)" stroke="#d3ccff" stroke-width="1.2"/>
+    <ellipse cx="12" rx="8" ry="36" fill="#3f28a2" opacity=".6"/>
+    <path d="M-15-34V35" stroke="white" stroke-width="2" stroke-linecap="round" opacity=".25"/>
+  </g>
+ </defs>
+ <g transform="translate(160 88) rotate(-23)">
+  <rect x="-68" y="-11" width="136" height="22" rx="6" fill="url(#bar)"/>
+  <path fill="url(#grip)" d="M-36-10H36V10H-36Z"/>
+  <use xlink:href="#disc" transform="translate(-53) scale(-1 1)"/>
+  <use xlink:href="#disc" transform="translate(-82) scale(-.78 .76)"/>
+  <use xlink:href="#disc" transform="translate(53)"/>
+  <use xlink:href="#disc" transform="translate(82) scale(.78 .76)"/>
+  <g fill="url(#bar)"><rect x="-110" y="-12" width="18" height="24" rx="5"/><rect x="92" y="-12" width="18" height="24" rx="5"/></g>
+  <g fill="#414868"><ellipse cx="108" rx="4" ry="11"/><ellipse cx="-108" rx="4" ry="11"/></g>
+ </g>
+</svg>

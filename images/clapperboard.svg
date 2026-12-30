@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <defs>
+    <linearGradient id="body" x2=".5" y2="1">
+      <stop stop-color="#546488"/><stop offset=".5" stop-color="#273857"/><stop offset="1" stop-color="#111a32"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".3" y2="1">
+      <stop stop-color="#a0edff"/><stop offset="1" stop-color="#498aff"/>
+    </linearGradient>
+    <pattern id="stripes" width="40" height="20" patternUnits="userSpaceOnUse">
+      <path fill="#edf6ff" d="M0 20 17 0h19L19 20Z"/>
+    </pattern>
+  </defs>
+  <rect x="76" y="56" width="168" height="106" rx="14" fill="#0c142a"/>
+  <rect x="76" y="54" width="168" height="104" rx="13" fill="url(#body)" stroke="#586885"/>
+  <path d="M76 58h168v21H76z" fill="#182335"/>
+  <path transform="translate(0 58)" d="M87 0h157v20H87z" fill="url(#stripes)"/>
+  <path d="M79 80h162" stroke="#080d20" stroke-width="3"/>
+  <circle cx="160" cy="118" r="29" fill="#0c142b"/>
+  <circle cx="160" cy="116" r="28" fill="url(#blue)"/>
+  <path d="M154 103q-3-2-3 2v22q0 4 3 2l19-11q3-2 0-4Z" fill="white"/>
+  <g stroke="#a5bde2" stroke-width="3" stroke-linecap="round" opacity=".5">
+    <path d="M92 103h29m-29 13h23m-23 13h29m78-26h29m-23 13h23m-29 13h29"/>
+  </g>
+</svg>

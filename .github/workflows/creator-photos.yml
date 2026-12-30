@@ -1,0 +1,46 @@
+name: Refresh creator photos
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: creator-photos
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh changed photos
+        id: refresh
+        continue-on-error: true
+        run: python3 scripts/avatars.py
+      - name: Save successful updates
+        id: save
+        run: |
+          git add images/creators/*.jpg images/creators/versions.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh creator pictures"
+          git pull --rebase
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Request a GitHub Pages rebuild from main
+        if: steps.save.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for delay in 5 15 30; do
+            if gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"; then
+              exit 0
+            fi
+            sleep "$delay"
+          done
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Report incomplete refresh
+        if: steps.refresh.outcome == 'failure'
+        run: exit 1

@@ -1,0 +1,452 @@
+#hobbies { margin-top: clamp(54px, 6vw, 90px); scroll-margin-top: 110px; }
+#hobbies .hobbies-grid { display: grid; gap: 22px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#hobbies .hobby-card {
+  --tint: #9681ff;
+  display: grid;
+  position: relative;
+  overflow: hidden;
+  min-height: 245px;
+  text-align: left;
+  border-radius: 26px;
+  padding: 0 clamp(20px, 2vw, 30px) 26px;
+  align-content: start;
+  gap: 2px;
+}
+#hobbies .hobby-card--f1 { --tint: #ffbf39; }
+#hobbies .hobby-card--stocks { --tint: #39daaa; }
+#hobbies .hobby-icon { padding: 18px 0 12px; }
+#hobbies .hobby-icon img {
+  display: block; width: 100%; height: auto;
+  filter: drop-shadow(0 12px 9px #12173625);
+  transition: transform .4s ease-out;
+}
+
+@media (hover:hover) {
+  #hobbies .hobby-card--stocks:hover img { transform: translateY(-5px); }
+}
+@media (max-width: 1000px) {
+  #hobbies .hobby-card { min-height: 210px; }
+}
+@media (max-width: 930px) {
+  #hobbies .hobbies-grid { gap: 14px; }
+}
+@media (max-width: 760px) {
+  #hobbies .hobbies-grid { grid-template-columns: 1fr; }
+  #hobbies .hobby-card {
+    min-height: 176px;
+    align-items: center; align-content: center;
+    grid-template-columns: 1.2fr 1fr;
+    padding: 22px 18px;
+    background-position: center;
+  }
+  #hobbies .hobby-icon { grid-column: 2; grid-row: 1 / 3; padding: 0; }
+  #hobbies .hobby-icon img { max-width: 240px; margin: auto; transform: scale(1.28); }
+  #hobbies .hobby-title { align-self: end; }
+  #hobbies .hobby-tagline { align-self: start; }
+}
+.dark #hobbies .hobby-card--stocks .hobby-icon img { content: url("images/markets-dark.svg"); }
+
+/* Move both cars along the same track, keeping their spacing on reversal. */
+#hobbies .hobby-card--f1 {
+  --show-porsche: 0;
+  --travel: 1.14;
+  --roll: .78s cubic-bezier(.42, 0, .24, 1);
+}
+#hobbies .hobby-card--f1:is(:hover, :focus-visible) { --show-porsche: 1; }
+@media (hover: none) {
+  #hobbies .hobby-card--f1:focus { --show-porsche: 1; }
+}
+#hobbies .hobby-card--f1 :is(.hobby-icon, .hobby-tagline) { display: grid; }
+#hobbies .hobby-card--f1 :is(.car, .hobby-tagline > span) { grid-area: 1 / 1; }
+.car--ferrari {
+  --art: url("images/ferrari-44.svg?v=detail-2");
+  --offset: 0;
+  --ground: 5.55%;
+  --rear: 59;
+  --front: 242;
+  --axle: 107;
+  --radius: 24;
+}
+.car--porsche {
+  --art: url("images/porsche-911.svg?v=ducktail-1");
+  --offset: -1;
+  --rear: 77;
+  --front: 244;
+  --axle: 116;
+  --radius: 25;
+}
+.car {
+  --distance: calc((var(--show-porsche) + var(--offset)) * var(--travel));
+  --scale: 1;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 320 / 180;
+  margin: auto;
+  background: var(--art) center / contain no-repeat;
+  filter: drop-shadow(0 12px 9px #12173625);
+  transform: translate(calc(var(--distance) * 100%), var(--ground, 0%)) scale(var(--scale));
+  transition: transform var(--roll);
+}
+/* Rotate just the wheels, using the axle coordinates from each 320 x 180 SVG. */
+.car::before, .car::after {
+  --x: calc(var(--wheel) * 100% / 320);
+  --y: calc(var(--axle) * 100% / 180);
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  clip-path: ellipse(calc(var(--radius) * 100% / 320) calc(var(--radius) * 100% / 180) at var(--x) var(--y));
+  transform-origin: var(--x) var(--y);
+  transform: rotate(calc(var(--distance) * 320rad / var(--radius) / var(--scale)));
+  transition: transform var(--roll);
+}
+.car::before { --wheel: var(--rear); }
+.car::after { --wheel: var(--front); }
+.car--porsche::after { --radius: 24; }
+@media (max-width: 760px) {
+  #hobbies .hobby-card--f1 { --travel: 1.35; }
+  #hobbies .hobby-card--f1 .hobby-icon {
+    /* Keep the moving cars clear of the text column. */
+    max-width: 240px;
+    width: 100%;
+    justify-self: center;
+    clip-path: inset(-50% -12% -50% -7%);
+  }
+  .car--ferrari { --scale: 1.13; --ground: 9%; }
+  .car--porsche { --scale: 1.23; }
+}
+#hobbies .hobby-card--f1 .hobby-tagline > span {
+  opacity: calc(1 - var(--show-porsche));
+  transition: opacity .24s ease-out calc(.26s * (1 - var(--show-porsche)));
+}
+#hobbies .hobby-card--f1 .hobby-tagline > span:last-child {
+  opacity: var(--show-porsche);
+  transition-delay: calc(.26s * var(--show-porsche));
+}
+@media (prefers-reduced-motion: reduce) {
+  .car, .car::before, .car::after,
+  #hobbies .hobby-card--f1 .hobby-tagline > span { transition: none; }
+}
+
+/* Keep the chart in the layout while the four interests appear. */
+#hobbies .hobby-card--stocks .hobby-icon { position: relative; }
+#hobbies .hobby-card--stocks .hobby-icon img {
+  transition: opacity .25s ease, transform .4s ease-out;
+}
+.stock-interests {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  place-items: center;
+}
+.stock-interests span {
+  position: relative;
+  width: min(90%, 68px);
+  aspect-ratio: 1;
+  filter: drop-shadow(0 5px 4px #12173620);
+}
+.stock-interests i {
+  position: absolute;
+  inset: 0;
+  background: url("images/stock-interests.svg?v=landmarks") calc(var(--frame) * 100% / 9) center / 1000% 100% no-repeat;
+  opacity: 0;
+  transition: opacity .14s ease-out;
+}
+.giza i { --motion: landmark-rise; }
+.giza i:first-child { --frame: 0; --delay: .1s; }
+.giza i:nth-child(2) { --frame: 1; --delay: .22s; }
+.giza i:last-child { --frame: 2; --delay: .36s; }
+.wall-street i:first-child { --frame: 3; --delay: .62s; --motion: landmark-rise; }
+.wall-street i:last-child { --frame: 4; --delay: .95s; --motion: banner-unroll; }
+.gold-bars i:first-child { --frame: 5; --delay: 1.2s; }
+.gold-bars i:nth-child(2) { --frame: 6; --delay: 1.38s; }
+.gold-bars i:last-child { --frame: 7; --delay: 1.58s; }
+.property i:first-child { --frame: 8; --delay: 1.96s; --motion: house-rise; transform-origin: center 90%; }
+.property i:last-child { --frame: 9; --delay: 2.22s; }
+
+#hobbies .hobby-card--stocks:is(:hover, :focus) .hobby-icon img { opacity: 0; }
+.hobby-card--stocks:is(:hover, :focus) .stock-interests i {
+  opacity: 1;
+  transition-delay: var(--delay);
+  animation: var(--motion, piece-drop) .54s ease-in-out var(--delay) backwards;
+}
+@keyframes landmark-rise {
+  from { transform: translateY(35%); clip-path: inset(0 0 45%); }
+  to { transform: translateY(0); clip-path: inset(0); }
+}
+@keyframes banner-unroll {
+  from { clip-path: inset(0 0 66%); }
+  to { clip-path: inset(0 0 28%); }
+}
+@keyframes piece-drop {
+  from { transform: translateY(-55%); animation-timing-function: ease-in; }
+  55% { transform: translateY(0); animation-timing-function: ease-out; }
+  74% { transform: translateY(-7%); }
+  to { transform: translateY(0); }
+}
+@keyframes house-rise {
+  from { transform: scaleY(.2); }
+  60% { transform: scaleY(1.04); }
+  to { transform: scaleY(1); }
+}
+@media (max-width: 760px) {
+  .stock-interests {
+    inset: 50% 0 auto;
+    transform: translateY(-50%);
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 6px;
+  }
+  .stock-interests span { width: min(90%, 52px); }
+}
+
+/* Keep the mobile image scale independent of the lift. */
+@media (prefers-reduced-motion: no-preference) {
+  .hobby-card--gym .hobby-icon { position: relative; }
+  .hobby-card--gym .hobby-icon::before {
+    content: "";
+    position: absolute;
+    left: 22%;
+    bottom: 6%;
+    width: 56%;
+    height: 8%;
+    background: radial-gradient(ellipse, #58469b47, transparent 70%);
+    opacity: 0;
+  }
+  .hobby-card--gym:is(:hover, :focus-visible, .rep-active) .hobby-icon img {
+    animation: dumbbell-press 1.25s ease-in-out infinite;
+  }
+  .hobby-card--gym:is(:hover, :focus-visible, .rep-active) .hobby-icon::before {
+    animation: press-shadow 1.25s ease-in-out infinite;
+  }
+  @keyframes dumbbell-press {
+    0%, 100% { translate: 0 0; rotate: 0deg; }
+    17% { translate: 0 6%; rotate: 9deg; }
+    48% { translate: 0 -20%; rotate: 24deg; }
+    60% { translate: 0 -19%; rotate: 22deg; }
+    87% { translate: 0 3%; rotate: 4deg; }
+  }
+  @keyframes press-shadow {
+    0%, 100% { opacity: 0; scale: .85; }
+    17%, 87% { opacity: .85; scale: 1; }
+    48%, 60% { opacity: .3; scale: .65; }
+  }
+}
+
+#hobbies .hobby-card--creator { --tint: #57baff; }
+#hobbies .hobby-card--football { --tint: #39daaa; }
+#hobbies .hobby-card--rockets { --tint: #ff9862; scroll-margin-top: 110px; }
+#hobbies .hobby-card--creator .hobby-icon { display: grid; }
+#hobbies .hobby-card--creator img { grid-area: 1 / 1; }
+#hobbies .hobby-card--creator .creator-like { transform-origin: 69% 27%; }
+#hobbies .hobby-card--creator .creator-comment {
+  transform-origin: 30% 60%;
+  --pop-delay: .38s;
+}
+#hobbies .hobby-card--creator :is(.creator-like, .creator-comment) {
+  opacity: 0;
+  filter: drop-shadow(0 5px 5px #17234830);
+  transition: opacity .16s ease-out;
+}
+#hobbies .hobby-card--creator:is(:hover, :focus-visible) :is(.creator-like, .creator-comment) {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hobby-card--creator:is(:hover, :focus-visible) :is(.creator-like, .creator-comment) {
+    animation: notification-pop 1.9s ease-in-out var(--pop-delay, 0s) infinite both;
+  }
+  @keyframes notification-pop {
+    0%, 73%, 100% { scale: 0; }
+    16% { scale: 1.14; }
+    25%, 57% { scale: 1; }
+  }
+}
+@media (max-width: 760px) {
+  #hobbies .hobby-card--creator img { transform: none; }
+  #hobbies .hobby-card--creator .hobby-icon { transform: scale(1.2); }
+  #hobbies .hobby-card--rockets img { transform: scale(1.12); }
+}
+/* One shared clock keeps the flybys, engine cutoff and catch in sync. */
+#hobbies .hobby-card--rockets .hobby-icon { display: grid; place-items: center; }
+#hobbies .hobby-card--rockets :is(img, .flight) { grid-area: 1 / 1; }
+.flight {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 16px;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hobby-card--rockets { cursor: pointer; }
+  .hobby-card--rockets:is(:hover, :focus-visible, .playing) { --flight-time: 10s; }
+  .hobby-card--rockets .hobby-icon img { --cue: hide-preview; }
+  .flight { --cue: space-view; }
+  .flight .starfield { --cue: star-drift; }
+  .flight .flyby { --cue: flyby; }
+  .flight .orbiter { --cue: orbit; }
+  .flight .launch-site { --cue: ground-view; }
+  .flight .ascent { --cue: liftoff; }
+  .flight .ignition { --cue: ignition; transform-origin: 178px 137px; }
+  .flight .launch-smoke { --cue: billow; transform-origin: 178px 155px; }
+  .flight .booster { --cue: descend; }
+  .flight .exhaust { --cue: cutoff; transform-origin: 178px 126px; }
+  .flight .catch-front, .flight .catch-back { --cue: catch-arms; transform-origin: 125px 68px; }
+  .flight .caught { --cue: caught; }
+  .hobby-card--rockets .hobby-icon :is(img, .flight, .flight [class]) {
+    animation: var(--cue) var(--flight-time) ease-in-out both;
+  }
+  @keyframes hide-preview {
+    0% { opacity: 1; }
+    2%, 100% { opacity: 0; }
+  }
+  @keyframes space-view {
+    0% { opacity: 0; }
+    2%, 100% { opacity: 1; }
+  }
+  @keyframes ignition {
+    0%, 4% { transform: scaleY(0); }
+    6%, 100% { transform: scaleY(1); }
+  }
+  @keyframes billow {
+    0%, 4% { opacity: 0; transform: scale(.15); }
+    7% { opacity: .95; transform: scale(.8); }
+    12%, 100% { opacity: 0; transform: scale(1.9, 1.6); }
+  }
+  @keyframes liftoff {
+    0%, 5% { transform: translateY(0); animation-timing-function: ease-in; }
+    15%, 100% { transform: translateY(-195px); }
+  }
+  @keyframes star-drift {
+    from { transform: translateX(0); animation-timing-function: linear; }
+    to { transform: translateX(-300px); }
+  }
+  @keyframes flyby {
+    0%, 21% { transform: translateX(0); }
+    25%, 33% { transform: translateX(-330px); }
+    39%, 47% { transform: translateX(-660px); }
+    53%, 61% { transform: translateX(-990px); }
+    68%, 100% { transform: translateX(-1320px); }
+  }
+  @keyframes orbit {
+    0%, 13% { transform: translate(-45px, 65px); }
+    19% { transform: translate(177px, 29px); }
+    32% { transform: translate(138px, 23px); }
+    47% { transform: translate(185px, 33px); }
+    60% { transform: translate(165px, 27px); }
+    68% { transform: translate(103px, 30px) rotate(10deg); }
+    75%, 100% { transform: translate(370px, 110px) rotate(16deg); }
+  }
+  @keyframes ground-view {
+    0%, 12% { opacity: 1; }
+    15%, 72% { opacity: 0; }
+    77%, 100% { opacity: 1; }
+  }
+  @keyframes descend {
+    0%, 76% { transform: translate(19px, -210px) rotate(4deg); animation-timing-function: ease-out; }
+    91% { transform: translateY(-10px); }
+    94% { transform: translateY(1px); }
+    96%, 100% { transform: translateY(0); }
+  }
+  @keyframes catch-arms {
+    0%, 87% { transform: scaleX(.32); }
+    92%, 100% { transform: scaleX(1); }
+  }
+  @keyframes cutoff {
+    0%, 86% { transform: scaleY(1); opacity: 1; }
+    92% { transform: scaleY(.55); opacity: 1; }
+    94%, 100% { transform: scaleY(0); opacity: 0; }
+  }
+  @keyframes caught {
+    0%, 94% { opacity: 0; }
+    95%, 100% { opacity: 1; }
+  }
+}
+
+#hobbies .hobby-card--football .hobby-icon { position: relative; }
+#hobbies .hobby-card--football img { transition: opacity .22s, rotate .35s, scale .35s; }
+.football-favorites {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  place-items: center;
+}
+.football-favorites span {
+  width: min(90%, 68px);
+  aspect-ratio: 1;
+  background: center / contain no-repeat;
+  filter: drop-shadow(0 5px 4px #141a3720);
+  opacity: 0;
+  transition: opacity .15s;
+}
+.football-favorites :is(.salah, .messi) {
+  background-image: url("images/football-shirts.svg?v=names-1");
+  background-size: 200% 100%;
+  transform-origin: 50% 8%;
+}
+.football-favorites .salah {
+  --delay: .15s;
+  --motion: shirt-unfold;
+  background-position: left;
+}
+.football-favorites .zamalek {
+  --delay: .58s;
+  --motion: crest-turn;
+  background-image: url("logos/zamalek.svg");
+}
+.football-favorites .messi {
+  --delay: 1.01s;
+  --motion: shirt-swing;
+  background-position: right;
+}
+.football-favorites .barcelona {
+  --delay: 1.44s;
+  --motion: crest-bounce;
+  background-image: url("logos/barcelona.svg");
+}
+#hobbies .hobby-card--football:is(:hover, :focus) img {
+  opacity: 0;
+  rotate: 55deg;
+  scale: .7;
+}
+.hobby-card--football:is(:hover, :focus) .football-favorites span {
+  opacity: 1;
+  transition: opacity .18s ease-out var(--delay);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hobby-card--football:is(:hover, :focus) .football-favorites span {
+    animation: var(--motion) .62s ease-in-out var(--delay) backwards;
+  }
+  @keyframes shirt-unfold {
+    from { transform: scaleY(.35); clip-path: inset(0 0 70%); }
+    68% { transform: scaleY(1.06); clip-path: inset(0); }
+    to { transform: scaleY(1); clip-path: inset(0); }
+  }
+  @keyframes crest-turn {
+    from { transform: perspective(180px) rotateY(-88deg); }
+    65% { transform: perspective(180px) rotateY(16deg); }
+    to { transform: perspective(180px) rotateY(0deg); }
+  }
+  @keyframes shirt-swing {
+    from { transform: rotate(22deg); }
+    42% { transform: rotate(-11deg); }
+    74% { transform: rotate(4deg); }
+    to { transform: rotate(0deg); }
+  }
+  @keyframes crest-bounce {
+    from { transform: translateY(-38%) scale(.8); animation-timing-function: ease-in; }
+    52% { transform: translateY(4%) scale(1.03); animation-timing-function: ease-out; }
+    74% { transform: translateY(-8%); }
+    to { transform: translateY(0); }
+  }
+}
+@media (max-width: 1040px) {
+  .football-favorites {
+    grid-template-columns: repeat(2, 1fr);
+    inset: 50% 0 auto;
+    translate: 0 -50%;
+    row-gap: 5px;
+  }
+  .football-favorites span { width: min(90%, 52px); }
+}

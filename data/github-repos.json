@@ -2,6 +2,14 @@
   "generatedAt": "2026-12-27T11:36:05.298Z",
   "repos": [
     {
+      "name": "RoomMate",
+      "description": null,
+      "html_url": "https://github.com/Ramez-Ibrahim/RoomMate",
+      "language": "Python",
+      "stargazers_count": 0,
+      "pushed_at": "2026-12-28T14:45:37Z"
+    },
+    {
       "name": "BoringNotch-Island",
       "description": "My compact redesign of Boring Notch for macOS, with a live music waveform, podcast controls, AirPods battery readings and charging animations.",
       "html_url": "https://github.com/Ramez-Ibrahim/BoringNotch-Island",

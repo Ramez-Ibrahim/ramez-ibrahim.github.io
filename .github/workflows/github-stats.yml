@@ -2,16 +2,18 @@ name: Refresh GitHub Stats
 
 on:
   schedule:
-    - cron: '0 0 * * 0'
+    - cron: '17 */3 * * *'
   push:
     branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: write
+  pages: write
 
 jobs:
   update-stats:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -61,9 +63,21 @@ jobs:
             FOURTH_QUARTILE: 4,
           };
 
+          // Avoid commits and rebuilds when only timestamps have changed.
+          function saveIfChanged(file, out) {
+            const compare = value => JSON.stringify(value, function(key, field) {
+              if (key === 'generatedAt') return undefined;
+              if (key === 'pushed_at' && this.name === process.env.GITHUB_REPOSITORY.split('/')[1]) return undefined;
+              return field;
+            });
+            if (fs.existsSync(file) && compare(JSON.parse(fs.readFileSync(file))) === compare(out)) return;
+            fs.writeFileSync(file, JSON.stringify(out, null, 2) + '\n');
+          }
+
           async function refreshRepos() {
             const repos = await rest(`/users/${GITHUB_OWNER}/repos?per_page=100&sort=updated`);
             const languageTotals = {};
+            repos.sort((a, b) => a.name.localeCompare(b.name));
             const slim = repos.map((r) => ({
               name: r.name,
               description: r.description,
@@ -86,7 +100,7 @@ jobs:
               languageTotals,
             };
 
-            fs.writeFileSync('data/github-repos.json', JSON.stringify(out, null, 2) + '\n');
+            saveIfChanged('data/github-repos.json', out);
             console.log(`Refreshed repos: ${slim.length} repos`);
           }
 
@@ -114,8 +128,8 @@ jobs:
               weeks.reduce((sum, w) => sum + w.contributionDays.reduce((s, d) => s + d.contributionCount, 0), 0);
 
             const collection = profile.user.contributionsCollection;
-            const startYear = new Date(profile.user.createdAt).getFullYear();
-            const endYear = new Date().getFullYear();
+            const startYear = new Date(profile.user.createdAt).getUTCFullYear();
+            const endYear = new Date().getUTCFullYear();
 
             const lastYearTotal = sumDays(collection.contributionCalendar.weeks);
 
@@ -143,7 +157,7 @@ jobs:
                     }
                   }
                 }`,
-                { login: GITHUB_OWNER, from: `${y}-01-01T00:00:00Z`, to: `${y + 1}-01-01T00:00:00Z` }
+                { login: GITHUB_OWNER, from: `${y}-01-01T00:00:00Z`, to: `${y}-12-31T23:59:59Z` }
               );
               const yearlyTotal = sumDays(yearly.user.contributionsCollection.contributionCalendar.weeks);
               lifetime += yearlyTotal;
@@ -157,7 +171,7 @@ jobs:
               weeks,
             };
 
-            fs.writeFileSync('data/github-contributions.json', JSON.stringify(out, null, 2) + '\n');
+            saveIfChanged('data/github-contributions.json', out);
             console.log(`Refreshed: lifetime=${lifetime}, lastYear=${lastYearTotal}`);
 
             await refreshRepos();
@@ -169,17 +183,34 @@ jobs:
           });
           EOF
           node refresh-stats.cjs
+          python3 scripts/contributions.py --sync-offline
           rm refresh-stats.cjs
 
       - name: Commit and push updated stats
+        id: save
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/github-contributions.json data/github-repos.json
+          git add data/github-contributions.json data/github-repos.json index.html aboutme.html
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
             git commit -m "chore: refresh GitHub stats"
+            git pull --rebase
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Request a GitHub Pages rebuild from main
+        if: steps.save.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for delay in 5 15 30; do
+            if gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"; then
+              exit 0
+            fi
+            sleep "$delay"
+          done
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

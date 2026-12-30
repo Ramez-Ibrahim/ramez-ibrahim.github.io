@@ -8,7 +8,7 @@
         body {
             background-color: #282828;
             color: #fff;
-            font-family: Arial, sans-serif;
+            font: 400 1rem/1.55 "Helvetica Neue", Helvetica, Arial, sans-serif;
             text-align: center;
             padding: 40px;
             display: flex;
@@ -20,18 +20,21 @@
         }
 
         h1 {
-            font-size: 24px;
+            font-size: clamp(1.625rem, 3.3vw, 2.75rem);
+            letter-spacing: -.045em;
+            line-height: 1.16;
+            font-weight: 600;
             margin-bottom: 10px;
         }
 
         p {
-            font-size: 18px;
+            font-size: 1rem;
         }
 
         button {
             background-color: #0073e6;
             color: #fff;
-            font-size: 16px;
+            font: 600 .9375rem/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
             padding: 10px 20px;
             border: none;
             cursor: pointer;
@@ -58,7 +61,7 @@
         function handleRetryButtonClick() {
             if (checkInternetConnection()) {
                 // Redirect to the main page when the internet connection is available
-                window.location.href = 'https://yourwebsite.com';
+                window.location.href = 'index.html';
             }
         }
 

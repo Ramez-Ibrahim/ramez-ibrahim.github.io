@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <defs>
+    <linearGradient id="skin">
+      <stop stop-color="#657187"/><stop offset=".12" stop-color="#b9c3d0"/><stop offset=".32" stop-color="#fff"/><stop offset=".53" stop-color="#e4e8ee"/><stop offset=".8" stop-color="#acb6c5"/><stop offset="1" stop-color="#606b80"/>
+    </linearGradient>
+    <linearGradient id="black">
+      <stop stop-color="#101827"/><stop offset=".34" stop-color="#475260"/><stop offset=".63" stop-color="#242d39"/><stop offset="1" stop-color="#080e1b"/>
+    </linearGradient>
+    <linearGradient id="plume" x2="0" y2="1">
+      <stop stop-color="#fffcdb"/><stop offset=".16" stop-color="#fff8ab"/><stop offset=".47" stop-color="#ff9c13"/><stop offset=".8" stop-color="#fc4b18"/><stop offset="1" stop-color="#f0520c" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glow" x2="0" y2="1">
+      <stop stop-color="white"/><stop offset="1" stop-color="#fffcb6" stop-opacity="0"/>
+    </linearGradient>
+    <g id="engine">
+      <path d="M-8 59Q-12 72 0 108Q12 72 8 59" fill="url(#plume)"/>
+      <path d="M-5 59Q-8 70 0 94Q8 70 5 59" fill="url(#glow)"/>
+      <path d="M-7 52h14l2 9H-9Z" fill="url(#black)"/>
+      <path d="M-8 58H8M-7 55H7" stroke="#838992" stroke-width=".8"/>
+    </g>
+    <g id="core">
+      <use href="#engine"/>
+      <rect x="-10" y="-37" width="20" height="91" rx="1" fill="url(#skin)" stroke="#637188" stroke-width=".7"/>
+      <path d="M-10-37h20v15h-20ZM-10 46h20v8h-20Z" fill="url(#black)"/>
+      <path d="M-10-18h20M-10 34h20M-10 42h20M7-21v66" stroke="#687285" stroke-width=".8"/>
+      <path d="M-8-21v65" stroke="#f9fcff" opacity=".65"/>
+      <path d="m-9 9-1 35m19-35 1 35" stroke="#1e2633" stroke-width="2.4"/>
+      <path d="M-10-32h-3v9h3m20-9h3v9h-3" stroke="#313d52" stroke-width="1.5" fill="none"/>
+    </g>
+    <g id="booster">
+      <use href="#core"/>
+      <path d="M-10-37Q-9-48 0-57Q9-48 10-37Z" fill="url(#skin)" stroke="#677388" stroke-width=".7"/>
+    </g>
+  </defs>
+  <g transform="translate(160 90) rotate(48)">
+    <use href="#booster" x="-21" y="-3"/>
+    <use href="#booster" x="21" y="-3"/>
+    <path d="M-16-29h32M-18 41h36" stroke="#242e3d" stroke-width="4"/>
+    <use href="#core"/>
+    <path d="M-10-37v-6l-5-8v-25Q-15-93 0-107Q15-93 15-76v25l-5 8v6Z" fill="url(#skin)" stroke="#69748b" stroke-width=".8"/>
+    <path d="M-15-54h30M-10-41h20M-14-80h28" stroke="#7c8797" stroke-width=".8"/>
+    <path d="M-4-100Q-12-90-12-77v21" fill="none" stroke="#fff" stroke-width="1.2" opacity=".8"/>
+    <path d="M-5-64h10l-5-11Z" fill="#263c66"/><path d="M-4-63 6-72" stroke="#fc4b39" stroke-width="2"/>
+    <path d="M-5-11h10v7H-5Z" fill="white"/>
+    <path d="M-5-11h10M-5-9h10M-5-7h10M-5-5h10" stroke="#c82338"/>
+    <path d="M-5-11h5v4h-5Z" fill="#254584"/>
+  </g>
+</svg>

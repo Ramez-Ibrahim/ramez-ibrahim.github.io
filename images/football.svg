@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <defs>
+    <radialGradient id="ball" cx=".34" cy=".22" r=".8">
+      <stop stop-color="#fff"/><stop offset=".55" stop-color="#eef5ff"/><stop offset=".88" stop-color="#b1c4da"/><stop offset="1" stop-color="#8095b7"/>
+    </radialGradient>
+    <linearGradient id="panel" x2=".4" y2="1">
+      <stop stop-color="#44536a"/><stop offset=".5" stop-color="#202c43"/><stop offset="1" stop-color="#0b1024"/>
+    </linearGradient>
+    <clipPath id="edge"><circle r="69"/></clipPath>
+  </defs>
+  <g transform="translate(160 90) rotate(-14)" clip-path="url(#edge)">
+    <circle r="69" fill="url(#ball)"/>
+    <g fill="none" stroke="#66748d" stroke-width="1.6" stroke-linejoin="round">
+      <path id="seam" d="M0-25V-45L-21-58-25-69M0-45 21-58 25-69M21-58 47-53"/>
+      <use href="#seam" transform="rotate(72)"/><use href="#seam" transform="rotate(144)"/>
+      <use href="#seam" transform="rotate(216)"/><use href="#seam" transform="rotate(288)"/>
+    </g>
+    <g fill="url(#panel)" stroke="#151f32" stroke-width="1.2" stroke-linejoin="round">
+      <path d="M0-25 24-8 15 20H-15L-24-8Z"/>
+      <path id="patch" d="M0-44-21-58-18-67Q0-73 18-67L21-58Z"/>
+      <use href="#patch" transform="rotate(72)"/><use href="#patch" transform="rotate(144)"/>
+      <use href="#patch" transform="rotate(216)"/><use href="#patch" transform="rotate(288)"/>
+    </g>
+    <circle r="68" fill="none" stroke="#394a75" stroke-opacity=".35" stroke-width="2"/>
+  </g>
+</svg>

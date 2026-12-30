@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 80">
+  <defs>
+    <path id="shirt" d="M29 4Q40 8 51 4L66 9Q69 10 71 15L79 31 65 38 62 32Q60 47 63 74Q40 78 17 74Q20 47 18 32L15 38 1 31 9 15Q11 10 14 9Z"/>
+    <clipPath id="cut"><use href="#shirt"/></clipPath>
+    <linearGradient id="red" x2=".2" y2="1">
+      <stop stop-color="#af001e"/><stop offset=".23" stop-color="#f01e36"/><stop offset=".68" stop-color="#d60a24"/><stop offset="1" stop-color="#a6051d"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".1" y2="1">
+      <stop stop-color="#5ab4ea"/><stop offset=".36" stop-color="#96ddff"/><stop offset="1" stop-color="#5cb7eb"/>
+    </linearGradient>
+    <linearGradient id="fabric">
+      <stop stop-color="#11132a" stop-opacity=".32"/><stop offset=".14" stop-color="white" stop-opacity=".18"/>
+      <stop offset=".22" stop-color="#11132a" stop-opacity=".34"/><stop offset=".32" stop-color="#11132a" stop-opacity="0"/>
+      <stop offset=".49" stop-color="white" stop-opacity=".07"/><stop offset=".69" stop-color="#13152a" stop-opacity=".04"/>
+      <stop offset=".78" stop-color="#11132a" stop-opacity=".31"/><stop offset=".87" stop-color="white" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#11132a" stop-opacity=".3"/>
+    </linearGradient>
+    <g id="fold">
+      <path d="M18 34Q20 23 14 11M19 61l6-16-5 22M17 73l14-5-12 1M5 30l11-12-6 11" fill="#181429" opacity=".19"/>
+      <path d="M19 49l5-13-4 7M21 69l10-3-7 1M6 24l8-11-5 10" fill="white" opacity=".18"/>
+      <path d="M14 10Q20 19 18 32" fill="none" stroke="#151d37" stroke-width=".65" opacity=".34"/>
+    </g>
+    <g id="seams">
+      <use href="#shirt" fill="url(#fabric)" stroke="#131b34" stroke-width=".65" stroke-opacity=".35"/>
+      <use href="#fold"/><use href="#fold" transform="translate(80) scale(-1 1)"/>
+      <path d="M29 4q11 4 22 0Q40 15 29 4" fill="#111827" opacity=".6"/>
+      <path d="M29 4Q40 15 51 4M2 29l14 7m48 0 14-7" stroke="currentColor" stroke-width="3" fill="none"/>
+      <path d="M18 71q22 4 44 0" fill="none" stroke="#161930" stroke-opacity=".25"/>
+      <path d="M18 72q22 4 44 0" fill="none" stroke="#fff" stroke-opacity=".32" stroke-dasharray="1 1"/>
+    </g>
+    <!-- Condensed lettering stays consistent at small sizes without a font download. -->
+    <path id="S" d="M6 0H1L0 1v4l1 1h3v3H0v2h5l1-1V5L5 4H2V2h4Z"/>
+    <path id="A" fill-rule="evenodd" d="M0 11 2 0h3l2 11H5L4.6 8H2.4L2 11Zm2.7-5h1.6L3.5 2Z"/>
+    <path id="one" d="M0 4 6 0h5v30H5V7l-5 3Z"/>
+  </defs>
+  <use href="#shirt" fill="url(#red)"/>
+  <path d="m12 11 17-6m-16 9 18-7m-17 10 18-8M68 11 51 5m16 9L49 7m17 10L48 9" stroke="#ffeedb" stroke-width="1.35" fill="none"/>
+  <use href="#seams" color="#fff1d8"/>
+  <g fill="#fffaf2" transform="translate(20 15)">
+    <use href="#S"/><use href="#A" x="8"/>
+    <path d="M17 0h2v9h4v2h-6Z"/>
+    <use href="#A" x="24"/>
+    <path d="M33 0h2v4h3V0h2v11h-2V6h-3v5h-2Z"/>
+  </g>
+  <g fill="#fff" stroke="#7a0719" stroke-width=".65">
+    <use href="#one" x="26" y="31"/><use href="#one" x="42" y="31"/>
+  </g>
+  <g transform="translate(80)">
+    <use href="#shirt" fill="#fbfdff"/>
+    <g clip-path="url(#cut)">
+      <path d="M10 4v72M23 4v72M40 4v72M57 4v72M70 4v72" stroke="url(#blue)" stroke-width="9"/>
+      <path d="m12 11 17-6m-16 9 18-7m-17 10 18-8M68 11 51 5m16 9L49 7m17 10L48 9" fill="none" stroke="#16263b" stroke-width="1.45"/>
+    </g>
+    <use href="#seams" color="#152538"/>
+    <path d="M3 28l13 6m48 0 13-6" stroke="#e0b46a" stroke-width="1.25"/>
+    <g fill="#111c2f" transform="translate(21 15)">
+      <path d="M0 11V0h2l2.5 5L7 0h2v11H7V4L4.5 9 2 4v7ZM11 0h6v2h-4v2h3.5v2H13v3h4v2h-6Z"/>
+      <use href="#S" x="19"/><use href="#S" x="27"/>
+      <path d="M35 0h2.4v11H35Z"/>
+    </g>
+    <g fill="#101b2a" stroke="#fff" stroke-width=".65">
+      <use href="#one" x="23" y="31"/>
+      <path fill-rule="evenodd" d="M44 31h8l5 5v20l-5 5h-8l-5-5V36Zm2 6-1 1v16l1 1h4l1-1V38l-1-1Z"/>
+    </g>
+  </g>
+</svg>

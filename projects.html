@@ -1,231 +1,136 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <title>Code Cave | Ramez Ibrahim</title>
-    <link id="favicon" rel="icon" type="image/png" href="images/favicon.png">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="index.css">
-    <link rel="stylesheet" href="projects.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Resolve the saved theme before Safari paints the new document.
+    (() => {
+      let mode;
+      try { mode = localStorage.getItem('mode'); } catch {}
+      const dark = mode ? mode === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', dark);
+    })();
+  </script>
+  <style>
+    html { color-scheme: light; background: #fafbfc; }
+    html.dark { color-scheme: dark; background: #0e131e; }
+  </style>
+  <title>Projects | Ramez Ibrahim</title>
+  <link rel="icon" href="images/favicon.png">
+
+  <link rel="stylesheet" href="styles.css?v=footer-4">
+  <link rel="stylesheet" href="projects.css?v=icons-1">
 </head>
 <body>
-    <svg class="aurora-svg" aria-hidden="true" focusable="false">
-        <defs>
-            <filter id="aurora-mesh" x="-20%" y="-20%" width="140%" height="140%">
-                <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="5" result="noise"/>
-                <feDisplacementMap in="SourceGraphic" in2="noise" scale="35" xChannelSelector="R" yChannelSelector="G"/>
-            </filter>
-        </defs>
-    </svg>
-    <div id="preloader">
-        <div class="container">
-            <div class="box"></div>
-            <div class="box"></div>
-            <div class="box"></div>
-            <div class="box"></div>
-            <div class="box"></div>
-        </div>
+  <div id="preloader" hidden><div class="container"><div class="box"></div></div></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="nav-bar">
+      <a class="brand" href="index.html"><img src="images/favicon.png" alt="">Code Cave</a>
+      <nav id="links" aria-label="Main"><a href="index.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="certifications.html">Certifications</a><a href="aboutme.html">About Me</a></nav>
+      <button id="theme" aria-label="Dark mode"><svg viewBox="0 0 24 24"><path d="M21 14A9.3 9.3 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></svg></button>
+      <button id="toggle" aria-controls="links" aria-expanded="false" aria-label="Menu">☰</button>
     </div>
-
-    <header class="header-wrapper">
-        <a href="index.html" class="header-brand">
-            <img src="images/favicon.png" class="pageicon">
-            <span class="header-title">Code Cave | Ramez Ibrahim</span>
-        </a>
-
-        <div class="menu">
-            <a href="index.html" class="menu-bar">Home</a>
-            <a href="projects.html" class="menu-bar"><span class="idu">Projects</span></a>
-            <a href="certifications.html" class="menu-bar">Certifications</a>
-            <a href="aboutme.html" class="menu-bar">About Me</a>
-        </div>
-
-        <div class="header-controls">
-            <div class="switch">
-                <div class="moon"></div>
-                <div class="flicker"></div>
-                <img src="images/brightness.png" class="sun">
-            </div>
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-        </div>
-    </header>
-
-    <section class="main">
-      <div class="main-text">
-        <h1 class="typewrite">Projects</h1>
-        <p>Welcome to my Projects!</p>
-        <br/>
-        <p>Explore a collection of my diverse and innovative coding projects, showcasing my passion for problem-solving and creativity through code.</p>
-        <br/>
-        <a href="#footer" class="links">Contact Me ></a>
-      </div>
-
-      <div class="hero-image">
-          <div class="cube" id="cplus"><div class="tech-logo"></div></div>
-          <div class="cube" id="typescript"><div class="tech-logo"></div></div>
-          <div class="cube" id="chash"><div class="tech-logo"></div></div>
-          <div class="cube" id="swift"><div class="tech-logo"></div></div>
-      </div>
-    </section>
-    
-    <a href="#" class="to-top2">
-        <i class="fa-solid fa-angles-up"></i>
-    </a>
-
-    <section class="sub-section">
-      <div class="square" id="notes">
-        <h2>Note Taking App</h2>
-        <p>Synced Notes, Sleek Interface, Powerful Organization</p>
-        <div class="tech-stack-icons">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" class="icons">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" class="icons">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" class="icons">
-        </div>
-      <img src="images/notes.png" alt="Note Taking App Logo">
-        <a href="https://github.com/Ramez08/Note-Taking-App" target="_blank" class="links">Check It Out ></a>
-      </div>
-
-      <div class="square" id="amazon">
-        <h2>Rock Paper Scissors</h2>
-        <p>Paper Giant With My Space Twist</p>
-        <div class="tech-stack-icons">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" class="icons">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" class="icons">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" class="icons">
-        </div>
-      <img src="images/rockpaperscissors.png" alt="Rock Paper Scissors Icon">
-        <a href="https://github.com/Ramez08/Rock-Paper-Scissors" target="_blank" class="links">Check It Out ></a>
-      </div>
-
-      <div class="square" id="calc">
-        <h2>Calculator</h2>
-        <p>Transforms Numbers Into Answers</p>
-        <div class="tech-stack-icons">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" class="icons">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" class="icons">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" class="icons">
-        </div>
-      <img src="images/calculator.png" alt="Calculator Icon">
-        <a href="https://github.com/Ramez08/Calculator" target="_blank" class="links">Check It Out ></a>
-      </div>
-
-      <div class="square" id="threads">
-        <h2>Snake Game</h2>
-        <p>Slithering Fun, Grow, Conquer, Don't Crash</p>
-        <div class="tech-stack-icons">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" class="icons">
-        </div>
-      <img src="images/snake.png" alt="Snake Icon">
-        <a href="https://github.com/Ramez08/Snake-Game/" target="_blank" class="links">Check It Out ></a>
-      </div>
-
-      <div class="square" id="expneses">
-        <h2>Finance App</h2>
-        <p>Monitor stock prices and market trends</p>
-        <div class="tech-stack-icons">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" class="icons">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" class="icons">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" class="icons">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" class="icons">
-        </div>
-      <img src="images/stocks.png" alt="Expense Tracker Icon">
-        <a href="https://github.com/Ramez08/Finance-App/" target="_blank" class="links">Check It Out ></a>
-      </div>
-
-      <div class="square" id="dino">
-        <h2>Dino Game</h2>
-        <p>Pixel Escape, Jump, Dodge, Endless Joy.</p>
-        <div class="tech-stack-icons">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" class="icons">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" class="icons">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" class="icons">
-        </div>
-      <img src="images/dino.png" alt="Google Dino">
-        <a href="https://github.com/Ramez08/Dino-Game" target="_blank" class="links">Check It Out ></a>
-      </div>
-
-      <div class="square" id="web">
-        <h2>Web Scraper</h2>
-        <p>Automated Data Voyager, Finding Web's Hidden Gems</p>
-        <div class="tech-stack-icons">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" class="icons">
-        </div>
-      <img src="images/webscraper.png" alt="Web Scraper Icon">
-        <a href="https://github.com/Ramez08/Web-Scraper" target="_blank" class="links">Check It Out ></a>
-      </div>
-
-      <div class="square" id="todo">
-        <h2>ToDo List App</h2>
-        <p>Life's Guide, Tasks Tamed, Productivity Unleashed</p>
-        <div class="tech-stack-icons">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" class="icons">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" class="icons">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" class="icons">
-        </div>
-      <img src="images/todo.png" alt="Todo App Icon">
-        <a href="https://github.com/Ramez08/Todo-App" target="_blank" class="links">Check It Out ></a>
-      </div>
-
-      <div class="square" id="elon">
-        <h2>Elon Musk Site</h2>
-        <p>Unraveling Elon Musk: Portfolio Biography Site</p>
-        <div class="tech-stack-icons">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" class="icons">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" class="icons">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" class="icons">
-        </div>
-      <img src="images/elon.png" alt="Elon Musk Site Screenshot">
-        <a href="https://github.com/Ramez08/ramez08.github.io" target="_blank" class="links">Check It Out ></a>
-      </div>
-
-      <div class="square" id="barista">
-        <h2>Weather App</h2>
-        <p>Get real-time weather updates and forecasts</p>
-        <div class="tech-stack-icons">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" class="icons">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" class="icons">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" class="icons">
-        </div>
-      <img src="images/weather.png" alt="Weather App Screenshot">
-        <a href="https://github.com/Ramez08/Weather-App/" target="_blank" class="links">Check It Out ></a>
-      </div>
-    </section>
-
+  </header>
+  <main id="content" tabindex="-1">
+  <h1>Projects<span>.</span></h1><div class="work-grid">
+  <a class="work" id="boring-notch" href="https://github.com/Ramez-Ibrahim/BoringNotch-Island">
+    <div class="art"><img loading="lazy" src="images/boring-notch.png" alt=""></div>
+    <h3>Boring Notch <span>↗</span></h3>
+    <p>Manage playback and check AirPods battery levels from your Mac’s notch.</p>
+  </a>
+  <article class="work" id="holdings">
+    <div class="art"><img loading="lazy" src="images/holdings.png" alt=""></div>
+    <h3>Holdings</h3>
+    <p>Track stocks, metals, and currencies with Home Screen widgets.</p>
+  </article>
+  <a class="work" id="roommate" href="https://github.com/Ramez-Ibrahim/RoomMate">
+    <div class="art"><img loading="lazy" src="images/roommate.svg" alt=""></div>
+    <h3>RoomMate <span>↗</span></h3>
+    <p>Collect room preferences and assign rooms for group trips.</p>
+  </a>
+  <a class="work" id="finance-dashboard" href="https://github.com/Ramez-Ibrahim/Personal-Finance-Dashboard">
+    <div class="art"><img src="images/finance-dashboard.svg" alt=""></div>
+    <h3>Personal Finance Dashboard <span>↗</span></h3>
+    <p>Track income, expenses and monthly budgets with interactive charts.</p>
+  </a>
+  <a class="work" href="https://github.com/Ramez-Ibrahim/Calendar">
+    <div class="art calendar-art"><svg class="calendar-icon" width="120" height="120" preserveAspectRatio="xMidYMid meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="paper" x2=".42" y2="1">
+      <stop stop-color="#ebedf9"/><stop offset=".48" stop-color="#fff"/><stop offset="1" stop-color="#edf0fd"/>
+    </linearGradient>
+    <linearGradient id="pages" x2="0" y2="1">
+      <stop stop-color="#e6e9f5"/><stop offset="1" stop-color="#acb6cf"/>
+    </linearGradient>
+    <linearGradient id="cover" x2=".24" y2="1">
+      <stop stop-color="#ff9978"/><stop offset=".48" stop-color="#ff675d"/><stop offset="1" stop-color="#ef384c"/>
+    </linearGradient>
+    <linearGradient id="ring">
+      <stop stop-color="#71788e"/><stop offset=".25" stop-color="#eef4ff"/><stop offset=".48" stop-color="#fff"/><stop offset="1" stop-color="#818da5"/>
+    </linearGradient>
+    <linearGradient id="ink" x2=".3" y2="1"><stop stop-color="#364465"/><stop offset="1" stop-color="#11182d"/></linearGradient>
+    <linearGradient id="fold" x2="1" y2="1"><stop stop-color="#b1bbd4"/><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#d0daf0"/></linearGradient>
+    <g id="binding">
+      <circle cy="35" r="9" fill="#c52f44"/><circle cy="35" r="7" fill="#882841"/>
+      <rect x="-5.5" y="5" width="11" height="34" rx="5.5" fill="url(#ring)"/>
+      <rect x="-3.5" y="6" width="7" height="3" rx="1.5" fill="#fff" opacity=".8"/>
+    </g>
+  </defs>
+  <rect x="9" y="22" width="142" height="132" rx="32" fill="url(#pages)"/>
+  <rect x="9" y="18" width="142" height="132" rx="32" fill="#dbe2f2"/>
+  <rect x="9" y="15" width="142" height="131" rx="32" fill="url(#paper)"/>
+  <path d="M9 60V47Q9 15 41 15H119Q151 15 151 47V60Z" fill="url(#cover)"/>
+  <path d="M12 38Q16 16 42 16H118Q144 16 148 38" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="2"/>
+  <path d="M9 60H151" stroke="#c63051" stroke-opacity=".2" stroke-width="3"/>
+  <use href="#binding" x="45"/><use href="#binding" x="115"/>
+  <text id="calendar-day" x="80" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="78" font-weight="bold" letter-spacing="-3" fill="url(#ink)"></text>
+  <path d="M119 146Q132 141 128 129Q146 131 151 111Q151 144 119 146" fill="#b8c3dd"/>
+  <path d="M113 146Q130 143 127 124Q146 128 151 108Q147 137 113 146" fill="url(#fold)"/>
+</svg></div>
+    <h3>Calendar <span>↗</span></h3>
+    <p>Plan events and reminders in a monthly calendar.</p>
+  </a>
+  <a class="work" id="treasure-hunt" href="https://github.com/Ramez-Ibrahim/TreasureHunt_Qt_Starter">
+    <div class="art"><img loading="lazy" src="images/treasure-hunt.svg" alt=""></div>
+    <h3>Treasure Hunt <span>↗</span></h3>
+    <p>A treasure hunt game built with C++ and Qt Widgets.</p>
+  </a>
+  <a class="work" href="https://github.com/Ramez-Ibrahim/Weather-App">
+    <div class="art"><img loading="lazy" src="images/weather.svg" alt=""></div>
+    <h3>Weather App <span>↗</span></h3>
+    <p>Check the forecast for a city.</p>
+  </a>
+  <a class="work" href="https://github.com/Ramez-Ibrahim/Finance-App">
+    <div class="art"><img loading="lazy" src="images/stocks.svg" alt=""></div>
+    <h3>Finance App <span>↗</span></h3>
+    <p>Track stock prices and market trends.</p>
+  </a>
+  <a class="work" href="https://github.com/Ramez-Ibrahim/Web-Scraper">
+    <div class="art"><img loading="lazy" src="images/webscraper.svg" alt=""></div>
+    <h3>Web Scraper <span>↗</span></h3>
+    <p>Extract data from web pages.</p>
+  </a>
+</div>
+  </main>
   <footer id="footer">
-    <div class="wrapper">
-      <a href="mailto:ramezamr2008@gmail.com" class="icon envelope" aria-label="Email">
-        <div class="tooltip">Email</div>
-        <span><i class="far fa-envelope"></i></span>
-      </a>
-      <a href="https://x.com/ramezibrahimm" target="_blank" rel="noopener noreferrer" class="icon twitter" aria-label="X.com / Twitter">
-        <div class="tooltip">X.com</div>
-        <span><i class="fa-brands fa-x-twitter"></i></span>
-      </a>
-      <a href="https://www.instagram.com/ramezibrahimm/" target="_blank" rel="noopener noreferrer" class="icon instagram" aria-label="Instagram">
-        <div class="tooltip">Instagram</div>
-        <span><i class="fab fa-instagram"></i></span>
-      </a>
-      <a href="https://github.com/Ramez-Ibrahim" target="_blank" rel="noopener noreferrer" class="icon github" aria-label="Github">
-        <div class="tooltip">Github</div>
-        <span><i class="fab fa-github"></i></span>
-      </a>
-      <a href="https://www.linkedin.com/in/ramez-ibrahim-4708721b4/" target="_blank" rel="noopener noreferrer" class="icon linkedin" aria-label="LinkedIn">
-        <div class="tooltip">LinkedIn</div>
-        <span><i class="fab fa-linkedin-in"></i></span>
-      </a>
+    <h2>Get in touch<span>.</span></h2>
+    <a href="mailto:ramezamr2008@gmail.com">ramezamr2008@gmail.com ↗</a>
+    <div class="social">
+      <a href="https://github.com/Ramez-Ibrahim">GitHub</a>
+      <a href="https://www.linkedin.com/in/ramez-ibrahim-a2b342457/">LinkedIn</a>
+      <a href="https://www.instagram.com/ramezibrahimm/">Instagram</a>
+      <a href="https://x.com/ramezibrahimm" aria-label="X"></a>
     </div>
-    <div class="credit">
-      <p>Coded Line by Line — Ramez Ibrahim <a href="https://github.com/Ramez-Ibrahim" target="_blank" rel="noopener noreferrer"></a></p>
+    <div class="row">
+      <small>Coded line by line by Ramez Ibrahim</small>
+      <a class="source-link" href="https://github.com/Ramez-Ibrahim/ramez-ibrahim.github.io">View source ↗</a>
+      <a href="#">Back to top ↑</a>
     </div>
   </footer>
 
   <script src="projects.js"></script>
-    <script src="scripts.js"></script>
+  <script src="scripts.js"></script>
 </body>
 </html>

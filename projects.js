@@ -1,23 +1,20 @@
-document.addEventListener("DOMContentLoaded", function() {
-    // JS-DRIVEN TYPEWRITER EFFECT
-    const typewriterElement = document.querySelector('.typewrite');
-    if (typewriterElement) {
-        const textToType = typewriterElement.textContent;
-        const typingSpeed = 150;
-        let charIndex = 0;
+const calendarDay = document.getElementById('calendar-day');
+let midnightTimer;
 
-        typewriterElement.textContent = ''; // Clear initial content
+function syncCalendarDay() {
+  clearTimeout(midnightTimer);
+  const now = new Date();
+  calendarDay.textContent = String(now.getDate());
 
-        function type() {
-            if (charIndex < textToType.length) {
-                typewriterElement.textContent += textToType.charAt(charIndex);
-                charIndex++;
-                setTimeout(type, typingSpeed);
-            } else {
-                // Typing is finished, remove the cursor
-                typewriterElement.classList.add('typing-done');
-            }
-        }
-        setTimeout(type, 500); // Start typing after a short delay
-    }
+  // Local calendar arithmetic also handles daylight-saving changes.
+  const midnight = new Date(now);
+  midnight.setHours(24, 0, 0, 0);
+  midnightTimer = setTimeout(syncCalendarDay, midnight - now);
+}
+
+syncCalendarDay();
+window.addEventListener('pageshow', syncCalendarDay);
+window.addEventListener('focus', syncCalendarDay);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) syncCalendarDay();
 });

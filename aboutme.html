@@ -1,141 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-  <title>Code Cave | Ramez Ibrahim</title>
-  <link id="favicon" rel="icon" type="image/png" href="images/favicon.png">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="index.css">
-  <link rel="stylesheet" href="aboutme.css">
+  <script>
+    // Resolve the saved theme before Safari paints the new document.
+    (() => {
+      let mode;
+      try { mode = localStorage.getItem('mode'); } catch {}
+      const dark = mode ? mode === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', dark);
+    })();
+  </script>
+  <style>
+    html { color-scheme: light; background: #fafbfc; }
+    html.dark { color-scheme: dark; background: #0e131e; }
+  </style>
+  <title>About Me | Ramez Ibrahim</title>
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="styles.css?v=footer-4">
+  <link rel="stylesheet" href="hobbies.css?v=pad-1">
+  <link rel="stylesheet" href="aboutme.css?v=books-6">
 </head>
 <body>
-  <svg class="aurora-svg" aria-hidden="true" focusable="false">
-    <defs>
-      <filter id="aurora-mesh" x="-20%" y="-20%" width="140%" height="140%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="5" result="noise"/>
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="35" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
-    </defs>
-  </svg>
-  <div id="preloader">
-    <div class="container">
-      <div class="box"></div>
-      <div class="box"></div>
-      <div class="box"></div>
-      <div class="box"></div>
-      <div class="box"></div>
-    </div>
-  </div>
-
-  <header class="header-wrapper">
-    <a href="index.html" class="header-brand">
-        <img src="images/favicon.png" class="pageicon">
-        <span class="header-title">Code Cave | Ramez Ibrahim</span>
-    </a>
-
-    <div class="menu">
-        <a href="index.html" class="menu-bar">Home</a>
-        <a href="projects.html" class="menu-bar">Projects</a>
-        <a href="certifications.html" class="menu-bar">Certifications</a>
-        <a href="aboutme.html" class="menu-bar"><span class="idu">About Me</span></a>
-    </div>
-
-    <div class="header-controls">
-        <div class="switch">
-            <div class="moon"></div>
-            <div class="flicker"></div>
-            <img src="images/brightness.png" class="sun">
-        </div>
-        <div class="hamburger">
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
-        </div>
+  <div id="preloader" hidden><div class="container"><div class="box"></div></div></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="nav-bar">
+      <a class="brand" href="index.html"><img src="images/favicon.png" alt="">Code Cave</a>
+      <nav id="links" aria-label="Main"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="certifications.html">Certifications</a><a href="aboutme.html" aria-current="page">About Me</a></nav>
+      <button id="theme" aria-label="Dark mode"><svg viewBox="0 0 24 24"><path d="M21 14A9.3 9.3 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></svg></button>
+      <button id="toggle" aria-controls="links" aria-expanded="false" aria-label="Menu">☰</button>
     </div>
   </header>
-
-  <a href="#" class="to-top2">
-    <i class="fa-solid fa-angles-up"></i>
-  </a>
-
-  <main>
-    <section class="main">
-      <div class="main-text">
-        <h1 class="typewrite">About Me</h1>
-        <p>Learn who is Ramez Ibrahim</p>
-        <br/>
-        <p>Explore a collection of my diverse and innovative coding projects, showcasing my passion for problem-solving and creativity through code.</p>
-        <br/>
-        <a href="#footer" class="links">Contact Me ></a>
-      </div>
-      <div class="pfp-container">
-        <img src="images/pfp.jpg" class="pfp" alt="A photo of Ramez Ibrahim">
-      </div>
-    </section>
-
-    <h2>How & Why I got into Tech</h2>
-    <h2>Initial Motivators</h2>
-
-    <section class="mentors-grid">
-      <a href="https://www.youtube.com/@mkbhd" target="_blank" rel="noopener noreferrer" class="mentor-card" data-yt-username="mkbhd">
-        <img src="images/mkbhd.png" alt="MKBHD Logo">
-        <span class="mentor-name">Marques Brownlee</span>
-      </a>
-      <a href="https://www.youtube.com/@LinusTechTips" target="_blank" rel="noopener noreferrer" class="mentor-card" data-yt-username="LinusTechTips">
-        <img src="images/ltt.png" alt="Linus Tech Tips Logo">
-        <span class="mentor-name">Linus Tech Tips</span>
-      </a>
-      <a href="https://www.youtube.com/@Mrwhosetheboss" target="_blank" rel="noopener noreferrer" class="mentor-card" data-yt-username="Mrwhosetheboss">
-        <img src="images/mrwhoestheboss.png" alt="Mrwhosetheboss Logo">
-        <span class="mentor-name">Mrwhosetheboss</span>
-      </a>
-      <a href="https://www.youtube.com/@NetworkChuck" target="_blank" rel="noopener noreferrer" class="mentor-card" data-yt-username="NetworkChuck">
-        <img src="images/networkchuck.png" alt="Network Chuck Logo">
-        <span class="mentor-name">NetworkChuck</span>
-      </a>
-      <a href="https://www.youtube.com/@Fireship" target="_blank" rel="noopener noreferrer" class="mentor-card" data-yt-username="Fireship">
-        <img src="images/fireship.png" alt="Fireship Logo">
-        <span class="mentor-name">Fireship</span>
-      </a>
-      <a href="https://www.youtube.com/@austinevans" target="_blank" rel="noopener noreferrer" class="mentor-card" data-yt-username="austinevans">
-        <img src="images/austinevans.png" alt="Austin Evans Logo">
-        <span class="mentor-name">Austin Evans</span>
-      </a>
-    </section>
-
+  <main class="about-page" id="content" tabindex="-1">
+  <h1>About Me<span>.</span></h1><div class="bio"><img src="images/ramez-portrait.jpg" alt="Ramez Ibrahim"><p>I'm Ramez, an engineering student at the American University in Cairo. I build web apps, games and tools for my Mac. Code Cave is where I share what I’m learning along the way.</p></div>
     <!-- ============================================= -->
     <!-- START: Redesigned Resume & Contributions Area -->
     <!-- ============================================= -->
     <section class="career-section">
-      <h2>My Resume & Contributions</h2>
+      <h2>My resume &amp; contributions</h2>
       <div class="career-card">
-        
+
         <!-- GitHub Activity Row -->
-        <div class="github-container">
-          <h3>My GitHub Activity</h3>
+        <div class="github-container" id="github-activity" style="scroll-margin-top:110px">
+          <h3>My GitHub activity</h3>
           <p>A snapshot of my most used languages and contribution statistics from my public GitHub repositories.</p>
           <div class="github-cards-wrapper">
-            <!-- Card 1: Total Contributions -->
-            <div class="github-card-item">
+            <!-- Card 1: Total contributions -->
+            <div data-accent="blue" class="github-card-item">
               <div class="langs-card stat-card">
                 <div class="card-header">
-                  <span class="stat-icon"><i class="fa-solid fa-code-branch"></i></span>
-                  <h4 class="langs-card-title">Total Contributions</h4>
+                  <span class="stat-icon"><svg width="1em" height="1em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 5v14M18 5q0 9-12 9M4 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0M16 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/></svg></span>
+                  <h4 class="langs-card-title">Total contributions</h4>
                 </div>
                 <div class="stat-body">
                   <div class="stat-value" id="stat-contributions">0</div>
-                  <div class="stat-sub">Life Time</div>
+                  <div class="stat-sub">Lifetime</div>
                 </div>
               </div>
             </div>
             <!-- Card 2: Top Languages -->
-            <div class="github-card-item">
+            <div data-accent="mint" class="github-card-item">
               <div class="langs-card">
                 <div class="card-header">
-                  <span class="stat-icon"><i class="fa-solid fa-layer-group"></i></span>
-                  <h4 class="langs-card-title">Tech Stack</h4>
+                  <span class="stat-icon"><svg width="1em" height="1em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span>
+                  <h4 class="langs-card-title">Tech stack</h4>
                 </div>
                 <div class="langs-icons" id="langs-icons"></div>
                 <div class="langs-bars" id="langs-bars">
@@ -143,22 +73,41 @@
                 </div>
               </div>
             </div>
-            <!-- Card 3: Featured Repositories -->
-            <div class="github-card-item">
-              <div class="langs-card">
+            <!-- Card 3: Featured repositories -->
+            <div data-accent="lavender" class="github-card-item">
+              <div class="langs-card featured-repos">
                 <div class="card-header">
-                  <span class="stat-icon"><i class="fa-solid fa-book"></i></span>
-                  <h4 class="langs-card-title">Featured Repositories</h4>
+                  <span class="stat-icon"><svg width="1em" height="1em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 20V5q0-2 3-2h11v14H8q-6 2 0 4h11M9 7h6"/></svg></span>
+                  <h4 class="langs-card-title">Featured repositories</h4>
                 </div>
+                <template id="repo-row">
+                  <a class="repo-item" target="_blank" rel="noopener noreferrer">
+                    <span class="repo-icon" aria-hidden="true">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>
+                      </svg>
+                    </span>
+                    <span class="repo-info">
+                      <strong class="repo-name"></strong>
+                      <span class="repo-meta">
+                        <span class="repo-lang"></span>
+                        <span class="repo-stars">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1z"/></svg>
+                        </span>
+                      </span>
+                    </span>
+                    <span class="repo-arrow" aria-hidden="true">↗</span>
+                  </a>
+                </template>
                 <div class="repos-list" id="repos-list">
                   <p class="langs-status">Loading repositories…</p>
                 </div>
               </div>
             </div>
             <!-- Card 4: Contribution Heatmap -->
-            <div class="github-card-item github-card-heatmap">
+            <div data-accent="orange" class="github-card-item github-card-heatmap">
               <div class="langs-card">
-                <h4 class="langs-card-title">Contributions (2026)</h4>
+                <h4 class="langs-card-title">Contribution calendar</h4>
                 <p class="contribution-total" id="contribution-total">Loading contributions…</p>
                 <div class="heatmap-container" id="heatmap-container">
                   <div class="heatmap-grid" id="heatmap-grid"></div>
@@ -178,14 +127,14 @@
         </div>
 
         <!-- Resume Row -->
-        <div class="resume-container">
+        <div class="resume-container" data-accent="mint" id="resume">
           <div class="resume-text">
-            <h3>My Resume</h3>
+            <h3>My resume</h3>
             <p>A motivated developer with hands-on experience in software engineering, algorithms, and full-stack applications, seeking to apply strong problem-solving skills to real-world technical challenges.</p>
           </div>
           <div class="button-group">
-            <a href="https://drive.google.com/file/d/1hBqL_eIPVukocVafp6UnOcir3OHmqqEa/view?usp=sharing" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-              <i class="fa-solid fa-eye"></i> View Resume
+            <a href="mailto:ramezamr2008@gmail.com?subject=Resume%20request" class="btn btn-primary">
+              Request resume
             </a>
           </div>
         </div>
@@ -196,110 +145,318 @@
     <!-- END: Redesigned Resume & Contributions Area -->
     <!-- =========================================== -->
 
-    <!-- ============================================= -->
-    <!-- START: Hobbies & Interests — Uniform Icon Triplet  -->
-    <!-- ============================================= -->
-    <section class="hobbies-section">
-      <h2>Other Hobbies &amp; Interests</h2>
-      <p class="hobbies-subtitle">Beyond code — what keeps me curious when the laptop shuts</p>
-      <div class="hobbies-grid">
-        <article class="hobby-card hobby-card--gym">
-          <div class="hobby-icon" aria-hidden="true"><i class="fa-solid fa-dumbbell"></i></div>
-          <h3 class="hobby-title">Gym</h3>
-          <p class="hobby-tagline">Chasing PRs — no excuses</p>
-        </article>
-        <article class="hobby-card hobby-card--f1" id="hobby-f1-card" role="button" tabindex="0"
-                 aria-pressed="false"
-                 aria-label="Cars and F1 — play the start lights animation. Lewis Hamilton, number 44, and a Porsche 911.">
-          <div class="hobby-icon" aria-hidden="true"><i class="fa-solid fa-flag-checkered"></i></div>
-          <h3 class="hobby-title">Cars &amp; F1</h3>
-          <p class="hobby-tagline">Lights out &amp; away we go!</p>
-          <div class="f1-stage" aria-hidden="true">
-            <div class="f1-gantry">
-              <div class="f1-gantry-bar"></div>
-              <div class="f1-lights">
-                <span class="f1-light"></span><span class="f1-light"></span><span class="f1-light"></span><span class="f1-light"></span><span class="f1-light"></span>
-                <span class="f1-light"></span><span class="f1-light"></span><span class="f1-light"></span><span class="f1-light"></span><span class="f1-light"></span>
-              </div>
-            </div>
-            <div class="f1-track">
-              <div class="f1-car-lineup">
-                <div class="f1-car f1-car--left">
-                  <img src="images/hamilton-ferrari-44.jpg" alt="" loading="lazy" decoding="async">
-                </div>
-                <div class="f1-car f1-car--right">
-                  <img src="images/porsche-911-turbo-s.jpg" alt="" loading="lazy" decoding="async">
-                </div>
-              </div>
-              <div class="f1-road-line"></div>
-              <div class="f1-captions">
-                <span class="f1-caption f1-caption--left">Lewis Hamilton · <strong>44</strong></span>
-                <span class="f1-caption f1-caption--right">Porsche <strong>911</strong></span>
-              </div>
-            </div>
+
+    <section id="education">
+      <h2>Education</h2>
+      <a href="https://www.aucegypt.edu/" target="_blank" rel="noopener noreferrer" class="education-card" data-accent="blue">
+        <!-- AUC emblem from https://www.aucegypt.edu/ -->
+        <svg aria-hidden="true" viewBox="0 0 76 76" fill="currentColor" overflow="hidden">
+          <path d="M87.401 44.231v15.571c0 4.4 2.854 7.339 7.133 7.339s7.135-2.936 7.135-7.339V44.231h4.4V59.72c0 6.928-4.607 11.5-11.537 11.5-7.009 0-11.658-4.57-11.658-11.5V44.231h4.527Zm42.884 14.227v12.27h-4.479v-11.9c0-3.1-1.833-5.138-4.933-5.138a4.865 4.865 0 0 0-5.093 5.138v11.9h-4.485V50.345h3.911v2.647a8.048 8.048 0 0 1 6.645-3.14c5.136 0 8.439 3.545 8.439 8.6m4.397-14.624a3.08 3.08 0 1 1 6.16.043 3.08 3.08 0 0 1-6.16-.043m.857 6.523h4.4v20.377h-4.4V50.351Zm28.984.322-9.172 20.057h-2.772l-9.214-20.057.207-.326h4.32l6.073 14.838 6.36-14.838h3.995l.203.326Zm5.34 10.964a6.385 6.385 0 0 0 6.689 6.033 8.56 8.56 0 0 0 6.36-2.691h.364l2.244 2.04v.323c-2.162 2.736-5.95 3.875-9.09 3.875-5.911 0-10.967-4.035-10.967-10.64-.224-5.692 4.208-10.489 9.901-10.713.205-.008.411-.01.616-.006a10.115 10.115 0 0 1 7.256 2.811 10.407 10.407 0 0 1 3.019 7.541c.008.479-.034.957-.126 1.427h-16.266Zm.044-3.057h11.944a6.14 6.14 0 0 0-1.63-3.545 6.123 6.123 0 0 0-10.314 3.545m33.344-7.746-1.1 3.264-.368.163a4.041 4.041 0 0 0-2.241-.492c-2.775 0-4.526 2.407-4.526 5.667v11.291h-4.442V50.346h3.914v2.691a6.312 6.312 0 0 1 5.5-3.181 6.813 6.813 0 0 1 3.057.654l.206.324Zm.775 16.673v-.324l2.242-2.243h.368a7.375 7.375 0 0 0 5.666 2.73c2.079 0 3.506-.978 3.506-2.4 0-1.916-1.957-2.609-4.16-3.466-3.1-1.141-6.4-2.406-6.4-6.112 0-3.508 2.9-5.873 7.422-5.873a9.14 9.14 0 0 1 7.333 3.385v.366l-2.24 2.16h-.324a6.458 6.458 0 0 0-4.851-2.4c-1.794 0-3.016.854-3.016 2.122 0 1.467 1.711 2.077 4.074 3.055 3.466 1.428 6.484 2.732 6.484 6.807 0 3.549-3.14 5.951-7.747 5.951a10.475 10.475 0 0 1-8.357-3.75m19.851-23.687a3.08 3.08 0 1 1 3.06 3.1 3.081 3.081 0 0 1-3.059-3.1m.859 6.523h4.4v20.377h-4.4V50.351Zm22.948 18.991-.124.368a7.163 7.163 0 0 1-4.483 1.506c-3.75 0-6.727-2.244-6.727-6.97V53.81h-3.464v-3.465h3.46V44.19l4.119-.489.325.245v6.4h6.2v3.464h-6.2v10.15c0 2.447 1.143 3.425 2.9 3.425a3.536 3.536 0 0 0 2.323-.938l.368.163 1.303 2.732Zm21.974-18.669-9.456 21.6c-1.715 3.871-3.59 5.056-6.4 5.056a6.42 6.42 0 0 1-3.342-.817l-.165-.368.978-2.77.37-.124a4.113 4.113 0 0 0 2 .531c1.06 0 1.835-.326 2.649-2.163l1.019-2.2-8.322-18.745.246-.326h4.4l5.91 14.512 5.87-14.512h3.995l.248.326Zm10.682-6.845a3.078 3.078 0 1 1 6.155.047 3.078 3.078 0 0 1-6.155-.047m.856 6.523h4.4v20.377h-4.4V50.351Zm29.351 8.107v12.27h-4.483v-11.9c0-3.1-1.833-5.138-4.933-5.138a4.867 4.867 0 0 0-5.1 5.138v11.9h-4.483V50.345h3.911v2.647a8.047 8.047 0 0 1 6.645-3.14c5.136 0 8.439 3.545 8.439 8.6m10.848-.973c-.062-7.527 5.989-13.679 13.516-13.741.169-.001.337 0 .506.005a13.885 13.885 0 0 1 11.006 5.219v.366l-2.854 2.285h-.327a9.772 9.772 0 0 0-7.783-3.792 9.348 9.348 0 0 0-9.5 9.663c-.175 5.159 3.865 9.484 9.024 9.659.159.005.317.007.476.004a9.771 9.771 0 0 0 7.783-3.79h.326l2.854 2.282v.366a13.85 13.85 0 0 1-11.044 5.208c-7.519.201-13.777-5.731-13.979-13.25a13.124 13.124 0 0 1-.004-.486m45.863.815v12.435h-3.832v-2.323a9.56 9.56 0 0 1-6.77 2.813c-4.77 0-7.99-2.61-7.99-6.562 0-4.115 3.508-6.888 8.727-6.888 1.965.038 3.903.467 5.7 1.262v-1.344c0-2.572-2.2-4.323-5.3-4.323a9.64 9.64 0 0 0-5.747 2.04h-.328l-1.628-2.486v-.324a13.399 13.399 0 0 1 8.112-2.734c5.382 0 9.051 2.734 9.051 8.439m-4.118 5.219-.044-.244V62.25a12.282 12.282 0 0 0-5.256-1.388c-2.936 0-4.852 1.511-4.852 3.71 0 2.037 1.8 3.383 4.486 3.383 2.85 0 5.585-1.792 5.666-4.442m8.973-19.685a3.078 3.078 0 1 1 6.156.044 3.078 3.078 0 0 1-6.156-.044m.856 6.523h4.4v20.377h-4.4V50.351Zm23.031.483-1.1 3.264-.366.163a4.041 4.041 0 0 0-2.241-.492c-2.777 0-4.528 2.407-4.528 5.667v11.291h-4.442V50.346h3.914v2.691a6.312 6.312 0 0 1 5.5-3.181 6.84 6.84 0 0 1 3.057.654l.206.324Zm.449 9.703c0-6.074 4.686-10.68 11.008-10.68 6.357 0 11.045 4.606 11.045 10.68s-4.688 10.68-11.045 10.68c-6.322 0-11.008-4.607-11.008-10.68m17.61 0a6.586 6.586 0 0 0-6.354-6.812 6.586 6.586 0 0 0-6.812 6.813 6.586 6.586 0 0 0 6.354 6.812 6.586 6.586 0 0 0 6.812-6.813M96.083 29.96h-4.525V7.296h-8.56V3.462h21.652v3.834h-8.567V29.96Zm30.944-12.27v12.269h-4.444v-11.9c0-3.1-1.876-5.138-4.932-5.138a4.878 4.878 0 0 0-5.138 5.138v11.9h-4.4V2.649l4.074-.49.328.246v9.213a8.07 8.07 0 0 1 6.113-2.528c5.1 0 8.4 3.507 8.4 8.6m8.229 3.179a6.386 6.386 0 0 0 6.689 6.036 8.57 8.57 0 0 0 6.36-2.691h.364l2.244 2.037v.325c-2.162 2.734-5.95 3.873-9.09 3.873-5.911 0-10.967-4.035-10.967-10.64-.224-5.692 4.208-10.489 9.901-10.713.205-.008.41-.01.615-.006a10.127 10.127 0 0 1 7.257 2.811 10.42 10.42 0 0 1 3.017 7.541 6.83 6.83 0 0 1-.124 1.427h-16.266Zm.044-3.057h11.944a6.126 6.126 0 0 0-1.63-3.543 6.124 6.124 0 0 0-10.314 3.543m53.935 11.783-.207.368h-4.525l-2.365-5.382h-12.917l-2.41 5.382h-4.362l-.2-.368 12.307-26.133h2.447l12.232 26.133Zm-8.568-8.439-4.927-11.252-5.015 11.252h9.942Zm44.276-3.466v12.272H220.5v-11.9c0-3.1-1.709-5.138-4.646-5.138a4.859 4.859 0 0 0-5.056 5.138v11.9h-4.484v-11.9c0-3.1-1.708-5.138-4.646-5.138a4.825 4.825 0 0 0-5.014 5.138v11.9h-4.485V9.577h3.917v2.691a8.02 8.02 0 0 1 6.639-3.178 7.571 7.571 0 0 1 6.808 3.544 8.588 8.588 0 0 1 7.215-3.544c5.054 0 8.193 3.507 8.193 8.6m8.237 3.179a6.386 6.386 0 0 0 6.689 6.036 8.57 8.57 0 0 0 6.36-2.691h.364l2.244 2.037v.325c-2.162 2.734-5.952 3.873-9.09 3.873-5.911 0-10.967-4.035-10.967-10.64-.224-5.692 4.208-10.489 9.901-10.713.206-.008.412-.01.618-.006a10.123 10.123 0 0 1 7.255 2.811 10.42 10.42 0 0 1 3.019 7.541 6.7 6.7 0 0 1-.126 1.427h-16.267Zm.044-3.057h11.944a6.11 6.11 0 0 0-1.63-3.543 6.124 6.124 0 0 0-10.314 3.543m33.345-7.75-1.1 3.264-.366.161a4.065 4.065 0 0 0-2.243-.489c-2.773 0-4.526 2.405-4.526 5.667v11.297h-4.444V9.578h3.916v2.69a6.313 6.313 0 0 1 5.5-3.179 6.837 6.837 0 0 1 3.057.651l.206.322Zm2.933-7.007a3.08 3.08 0 1 1 3.06 3.1 3.081 3.081 0 0 1-3.059-3.1m.857 6.523h4.4V29.96h-4.4V9.578Zm8.928 10.193c0-6.074 4.646-10.68 10.967-10.68a10.735 10.735 0 0 1 8.315 3.584v.328l-2.526 2.242h-.368a7.315 7.315 0 0 0-5.343-2.283 6.494 6.494 0 0 0-6.6 6.852 6.45 6.45 0 0 0 6.725 6.767 6.66 6.66 0 0 0 5.219-2.284h.368l2.526 2.238v.327a10.735 10.735 0 0 1-8.315 3.584c-6.32 0-10.967-4.606-10.967-10.678m40.072-2.241v12.435h-3.832v-2.326a9.559 9.559 0 0 1-6.771 2.815c-4.769 0-7.987-2.612-7.987-6.564 0-4.115 3.5-6.888 8.722-6.888a14.81 14.81 0 0 1 5.706 1.264v-1.346c0-2.569-2.2-4.321-5.3-4.321a9.668 9.668 0 0 0-5.747 2.037h-.326l-1.628-2.484v-.327a13.393 13.393 0 0 1 8.11-2.734c5.382 0 9.051 2.734 9.051 8.439m-4.12 5.219-.041-.244v-1.019a12.281 12.281 0 0 0-5.256-1.387c-2.934 0-4.852 1.506-4.852 3.708 0 2.04 1.793 3.383 4.484 3.383 2.853 0 5.587-1.79 5.666-4.442m28.742-5.055v12.272h-4.483v-11.9c0-3.1-1.835-5.138-4.935-5.138a4.867 4.867 0 0 0-5.095 5.138v11.9h-4.483V9.577h3.911v2.654a8.05 8.05 0 0 1 6.645-3.141c5.136 0 8.439 3.544 8.439 8.6M22.235 7.994v2.587l6.02 1.955v-2.208h20.649v13.078l4.86 6.691a.639.639 0 0 0 1.164-.365V3.352H19.671a.64.64 0 0 0-.454 1.091l2.641 2.643c.242.239.379.566.378.906m6.019 32.594V24.912c0-.557-.36-1.051-.89-1.222l-5.13-1.665v15.674c0 .557.359 1.051.89 1.22l5.13 1.667Z"></path>
+        <path d="m5.238 41.985 2.463.8 3.717-5.115-2.1-.686 6.382-19.64 12.436 4.041 7.869-2.558a.64.64 0 0 0 .009-1.222L10.929 9.457.032 42.985a.633.633 0 0 0 .409.807c.16.053.334.04.484-.035l3.333-1.7c.303-.154.655-.182.978-.077m32.858 4.351-14.907-4.84a1.278 1.278 0 0 0-1.437.466l-3.169 4.364 14.906 4.848a1.282 1.282 0 0 0 1.435-.468l3.172-4.37Z"></path>
+        <path d="m32.315 68.658 1.52-2.1-3.721-5.118-1.3 1.784-16.702-12.135L19.8 40.508v-8.272a.64.64 0 0 0-1.158-.385L3.135 53.191l28.524 20.725a.64.64 0 0 0 1.011-.616l-.583-3.692c-.056-.336.026-.68.228-.954M46.6 38.749l-9.214 12.682a1.279 1.279 0 0 0 0 1.508l3.174 4.364 9.212-12.68c.328-.45.328-1.06 0-1.51L46.6 38.749Z"></path>
+        <path d="m66.043 51.142-1.524-2.093-6.016 1.955 1.3 1.788L43.097 64.93l-7.688-10.581-7.868-2.556a.64.64 0 0 0-.725.982l15.5 21.341 28.53-20.725a.64.64 0 0 0-.274-1.148l-3.691-.585a1.273 1.273 0 0 1-.836-.512M42.017 28.315l9.214 12.68c.327.451.908.64 1.437.466l5.129-1.667-9.211-12.682a1.283 1.283 0 0 0-1.44-.464l-5.129 1.667Z"></path>
+        <path d="m59.813 13.655-2.461.8v6.329l2.1-.679 6.38 19.634-12.435 4.039-4.862 6.689a.642.642 0 0 0 .708 1l25.088-8.152L63.438 9.778a.638.638 0 0 0-1.175-.092l-1.7 3.327a1.271 1.271 0 0 1-.745.638M30.678 29.45l14.906-4.84c.531-.172.89-.667.888-1.225v-5.394l-14.908 4.84a1.286 1.286 0 0 0-.886 1.224v5.395Z"></path>
+        </svg>
+        <div>
+          <h3>The American University in Cairo</h3>
+          <p>Engineering student</p>
+        </div>
+        <span class="education-dates"><time datetime="2026">2026</time> – Present</span>
+      </a>
+      <a href="https://hayahacademy.com/" target="_blank" rel="noopener noreferrer" class="education-card school-card" data-accent="mint">
+        <img src="images/hayah.svg" alt="" width="68" height="68">
+        <div>
+          <h3>Hayah International Academy</h3>
+          <p>IB Diploma Programme</p>
+        </div>
+        <span class="education-dates"><time datetime="2012">2012</time> – <time datetime="2026">2026</time></span>
+      </a>
+    </section>
+
+    <h2>Creators who inspired me</h2>
+<section class="mentors-grid" id="creators">
+      <a href="https://www.youtube.com/@mkbhd" target="_blank" rel="noopener noreferrer" class="mentor-card" data-accent="blue">
+        <img data-creator="mkbhd" src="images/creators/mkbhd.jpg" alt="MKBHD Logo">
+        <span class="mentor-name">Marques Brownlee</span>
+      </a>
+      <a href="https://www.youtube.com/@LinusTechTips" target="_blank" rel="noopener noreferrer" class="mentor-card" data-accent="mint">
+        <img data-creator="ltt" src="images/creators/ltt.jpg" alt="Linus Tech Tips Logo">
+        <span class="mentor-name">Linus Tech Tips</span>
+      </a>
+      <a href="https://www.youtube.com/@Mrwhosetheboss" target="_blank" rel="noopener noreferrer" class="mentor-card" data-accent="lavender">
+        <img data-creator="mrwhosetheboss" src="images/creators/mrwhosetheboss.jpg" alt="Mrwhosetheboss Logo">
+        <span class="mentor-name">Mrwhosetheboss</span>
+      </a>
+      <a href="https://www.youtube.com/@NetworkChuck" target="_blank" rel="noopener noreferrer" class="mentor-card" data-accent="orange">
+        <img data-creator="networkchuck" src="images/creators/networkchuck.jpg" alt="Network Chuck Logo">
+        <span class="mentor-name">NetworkChuck</span>
+      </a>
+      <a href="https://www.youtube.com/@MarkRober" target="_blank" rel="noopener noreferrer" class="mentor-card" data-accent="blue">
+        <img data-creator="mark-rober" src="images/creators/mark-rober.jpg" alt="Mark Rober">
+        <span class="mentor-name">Mark Rober</span>
+      </a>
+      <a href="https://www.youtube.com/channel/UCjgpFI5dU-D1-kh9H1muoxQ" target="_blank" rel="noopener noreferrer" class="mentor-card" data-accent="mint">
+        <img data-creator="hacksmith" src="images/creators/hacksmith.jpg" alt="Hacksmith Industries">
+        <span class="mentor-name">Hacksmith</span>
+      </a>
+    </section>
+
+    <section class="hobbies-section" id="hobbies">
+      <div class="row"><h2>Hobbies</h2></div>
+    <div class="hobbies-grid">
+      <article class="hobby-card hobby-card--gym" tabindex="0" aria-label="Gym">
+        <div class="hobby-icon" aria-hidden="true"><img src="images/strength.svg" alt="" width="320" height="180"></div>
+        <h3 class="hobby-title">Gym</h3>
+        <p class="hobby-tagline">Chasing PRs — no excuses</p>
+      </article>
+      <article class="hobby-card hobby-card--f1" tabindex="0" aria-label="Cars and F1, Lewis Hamilton’s Ferrari number 44 and Porsche 911">
+        <div class="hobby-icon" aria-hidden="true">
+          <div class="car car--ferrari"></div>
+          <div class="car car--porsche"></div>
+        </div>
+        <h3 class="hobby-title">Cars &amp; F1</h3>
+        <p class="hobby-tagline"><span>Lights out &amp; away we go!</span><span>Porsche 911</span></p>
+      </article>
+      <article class="hobby-card hobby-card--stocks" tabindex="0" aria-label="Stocks, Pyramids of Giza in Egypt, Wall Street in the USA, Gold and Property">
+        <div class="hobby-icon" aria-hidden="true">
+          <img src="images/markets.svg" alt="" width="320" height="180">
+          <div class="stock-interests">
+            <span class="giza"><i></i><i></i><i></i></span>
+            <span class="wall-street"><i></i><i></i></span>
+            <span class="gold-bars"><i></i><i></i><i></i></span>
+            <span class="property"><i></i><i></i></span>
           </div>
-        </article>
-        <article class="hobby-card hobby-card--stocks">
-          <div class="hobby-icon" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></div>
-          <h3 class="hobby-title">Stocks</h3>
-          <p class="hobby-tagline">Charts, trends &amp; long bets</p>
-        </article>
-      </div>
+        </div>
+        <h3 class="hobby-title">Stocks</h3>
+        <p class="hobby-tagline">Charts, trends &amp; long bets</p>
+      </article>
+      <article class="hobby-card hobby-card--creator" tabindex="0" aria-label="Content Creation">
+        <div class="hobby-icon" aria-hidden="true">
+          <img src="images/creator.svg?v=phone" alt="" width="320" height="180">
+          <img class="creator-like" src="images/creator-like.svg" alt="" width="320" height="180">
+          <img class="creator-comment" src="images/creator-comment.svg" alt="" width="320" height="180">
+        </div>
+        <h3 class="hobby-title">Content Creation</h3>
+        <p class="hobby-tagline">Sharing my world in short videos</p>
+      </article>
+      <article class="hobby-card hobby-card--football" tabindex="0" aria-label="Football, Salah, Zamalek, Messi and Barcelona">
+        <div class="hobby-icon" aria-hidden="true">
+          <img src="images/football.svg" alt="" width="320" height="180">
+          <div class="football-favorites">
+            <span class="salah"></span><span class="zamalek"></span>
+            <span class="messi"></span><span class="barcelona"></span>
+          </div>
+        </div>
+        <h3 class="hobby-title">Football</h3>
+        <p class="hobby-tagline">From kickoff to stoppage time</p>
+      </article>
+      <article id="rockets" class="hobby-card hobby-card--rockets" role="button" tabindex="0" aria-label="Play rocket flight: launch from Earth, the ISS, the Moon, Mars and a return to Earth for a booster catch">
+        <div class="hobby-icon" aria-hidden="true">
+          <img src="images/rocket.svg?v=heavy-1" alt="" width="320" height="180">
+          <svg class="flight" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="orbit-sky" x2=".25" y2="1">
+                <stop stop-color="#080e26"/><stop offset=".7" stop-color="#202b5a"/><stop offset="1" stop-color="#48548c"/>
+              </linearGradient>
+              <linearGradient id="landing-sky" x2="0" y2="1">
+                <stop stop-color="#3969be"/><stop offset=".69" stop-color="#9dd4f7"/><stop offset="1" stop-color="#ffcc96"/>
+              </linearGradient>
+              <linearGradient id="rocket-steel">
+                <stop stop-color="#343e52"/><stop offset=".23" stop-color="#bbc9d7"/><stop offset=".38" stop-color="#fff"/>
+                <stop offset=".72" stop-color="#a9b4c8"/><stop offset="1" stop-color="#495569"/>
+              </linearGradient>
+              <linearGradient id="landing-flame" x2="0" y2="1">
+                <stop stop-color="#fff"/><stop offset=".4" stop-color="#ffdf65"/><stop offset="1" stop-color="#ff5212" stop-opacity="0"/>
+              </linearGradient>
+              <radialGradient id="planet-shadow" cx=".28" cy=".22" r=".8">
+                <stop stop-color="white" stop-opacity=".24"/><stop offset=".53" stop-color="#10152e" stop-opacity="0"/>
+                <stop offset=".88" stop-color="#070a24" stop-opacity=".55"/><stop offset="1" stop-color="#060921" stop-opacity=".94"/>
+              </radialGradient>
+              <pattern id="orbit-stars" width="137" height="93" patternUnits="userSpaceOnUse" fill="#fff">
+                <circle cx="9" cy="30" r=".8"/><circle cx="51" cy="12" r="1.2"/><circle cx="107" cy="44" r=".9"/>
+                <circle cx="48" cy="80" r=".75"/><circle cx="124" cy="18" r=".55"/><circle cx="64" cy="58" r=".5"/>
+                <path d="m22 60 1 4 4 1-4 1-1 4-1-4-4-1 4-1Z" opacity=".72"/>
+              </pattern>
+              <g id="blue-planet">
+                <circle r="49" fill="#258aff" stroke="#99efff" stroke-width="2"/>
+                <path fill="#53d49d" d="M-46-11Q-40-35-15-45L-6-37-19-26-13-18-27-8-24 3-34-2ZM-21 4-5 8 3 16-9 30-10 42-17 34-17 22-26 13ZM9-43Q31-37 42-20L31-11 20-19 9-14 0-19 7-28 16-29ZM10-10 27-6 36 8 28 8 22 26 12 31 8 12-1 8-3-4Z"/>
+                <path d="M-37-22q11-10 28-8M-43 6q16-8 34-3M0-14q16-9 29-6M-1 36q17 2 33-9" fill="none" stroke="#fff" stroke-opacity=".72" stroke-linecap="round" stroke-width="4"/>
+                <circle r="49" fill="url(#planet-shadow)"/>
+              </g>
+              <pattern id="solar-cells" width="6" height="6" patternUnits="userSpaceOnUse">
+                <rect width="6" height="6" fill="#333885" stroke="#868be2" stroke-width=".7"/>
+              </pattern>
+              <g id="solar-array" stroke="#f8b45e" stroke-width="1.5">
+                <rect x="-9" y="-45" width="18" height="41" fill="url(#solar-cells)"/>
+                <rect x="-9" y="4" width="18" height="41" fill="url(#solar-cells)"/>
+              </g>
+              <pattern id="tower-brace" width="24" height="22" patternUnits="userSpaceOnUse">
+                <path d="M0 0 24 22H0L24 0Z" stroke="#35435b" stroke-width="2.6" fill="none"/>
+              </pattern>
+            </defs>
+            <rect width="320" height="180" fill="url(#orbit-sky)"/>
+            <rect class="starfield" width="640" height="180" fill="url(#orbit-stars)"/>
+            <g class="flyby">
+              <use href="#blue-planet" x="160" y="108"/>
+              <g transform="translate(490 108) rotate(-12)">
+                <path d="M-86 0H86" stroke="#d6e2f1" stroke-width="6"/>
+                <use href="#solar-array" x="-73"/><use href="#solar-array" x="-49"/>
+                <use href="#solar-array" x="49"/><use href="#solar-array" x="73"/>
+                <g fill="url(#rocket-steel)" stroke="#637994">
+                  <rect x="-10" y="-37" width="20" height="74" rx="7"/>
+                  <rect x="-32" y="-9" width="64" height="18" rx="6"/>
+                  <rect x="-13" y="-13" width="26" height="26" rx="6"/>
+                </g>
+                <circle r="8" fill="#182651" stroke="#e0ebff" stroke-width="2"/>
+                <path d="M-9-23H9M-9 23H9M-23-8V8M23-8V8" stroke="#526388" stroke-width="3"/>
+              </g>
+              <g transform="translate(820 108)">
+                <circle r="44" fill="#dee2ef"/>
+                <g fill="#a5adbf" stroke="#f3f4ff" stroke-width="1.5">
+                  <circle cx="-17" cy="-12" r="11"/><circle cx="14" cy="-22" r="7"/>
+                  <circle cx="19" cy="10" r="12"/><circle cx="-12" cy="21" r="6"/><circle cx="-28" cy="6" r="4"/>
+                </g>
+                <circle r="44" fill="url(#planet-shadow)"/>
+              </g>
+              <g transform="translate(1150 108)">
+                <circle r="49" fill="#f56c40"/>
+                <path fill="#a83e2d" d="M-42-18Q-30-42-6-35L-13-26-29-23ZM-41 9-25-5-6 1 6-7 22-3 38-13 43-7 28 7 12 5-4 11-27 6ZM-9 32 4 19 31 16 19 26Z"/>
+                <path d="M-21-44Q0-54 20-44L4-40Z" fill="#fff0df"/>
+                <circle cx="-23" cy="22" r="6" fill="#c45131"/>
+                <circle r="49" fill="url(#planet-shadow)"/>
+              </g>
+              <use href="#blue-planet" x="1480" y="108"/>
+            </g>
+            <g class="orbiter">
+              <image href="images/rocket.svg?v=heavy-1" x="-61" y="-34.3" width="122" height="68.6" transform="rotate(40)"/>
+            </g>
+            <g class="launch-site">
+              <rect width="320" height="180" fill="url(#landing-sky)"/>
+              <path d="M0 87Q10 73 28 81Q43 54 67 80L91 87ZM225 57Q244 53 252 44Q270 24 290 49Q309 44 320 57Z" fill="white" opacity=".48"/>
+              <path d="M0 151Q88 140 155 151T320 149V180H0Z" fill="#487d98"/>
+              <path d="M0 163 58 159 78 154 219 154 277 163 320 165V180H0Z" fill="#243451"/>
+              <path d="M82 156v-10h67v10m-54-10V22h29v124" fill="url(#tower-brace)" stroke="#27354b" stroke-width="5"/>
+              <path d="M93 33h40M91 128h38M109 21V6" stroke="#27354b" stroke-width="3"/>
+              <path d="M91 21h39" stroke="#f36c43" stroke-width="5"/>
+              <rect x="115" y="52" width="19" height="36" rx="3" fill="#1b273b"/>
+              <path d="M148 156v-16h60v16h-9v-9h-42v9Z" fill="#29364b"/>
+              <path d="M146 141h64" stroke="#ff8b42" stroke-width="3"/>
+              <clipPath id="engine-line"><rect x="148" y="8" width="60" height="132"/></clipPath>
+              <g class="ascent">
+                <g class="ignition" fill="url(#landing-flame)">
+                  <path d="M156 137h13l-6 37ZM171 138h14l-7 46ZM187 137h13l-7 37Z"/>
+                </g>
+                <g clip-path="url(#engine-line)">
+                  <image href="images/rocket.svg?v=heavy-1" x="58" y="26.5" width="240" height="135" transform="rotate(-48 178 94)"/>
+                </g>
+              </g>
+              <g class="launch-smoke" fill="#f1f6ff">
+                <ellipse cx="178" cy="155" rx="70" ry="9"/>
+                <circle cx="135" cy="150" r="13"/><circle cx="161" cy="144" r="18"/>
+                <circle cx="191" cy="146" r="18"/><circle cx="218" cy="150" r="14"/>
+              </g>
+              <g class="catch-back">
+                <path d="M126 63 206 57 206 63 131 77Z" fill="#495666" stroke="#202b42" stroke-width="2"/>
+              </g>
+              <g class="booster">
+                <path class="exhaust" d="M167 126Q163 141 178 166Q193 141 189 126Z" fill="url(#landing-flame)"/>
+                <path d="M165 119h26l2 8h-30Z" fill="#141c2f"/>
+                <rect x="164" y="41" width="28" height="80" rx="3" fill="url(#rocket-steel)" stroke="#424f64"/>
+                <path d="M164 49h28m-28 22h28m-28 25h28m-28 24h28" stroke="#495467" opacity=".6"/>
+                <path d="M164 43h28M164 117h28M161 59h-8m42 0h8" stroke="#172234" stroke-width="5"/>
+                <path d="M168 54v59m20 0V54" stroke="#5a6479" stroke-width="2"/>
+                <path d="M160 55h36" stroke="#27354b" stroke-width="4"/>
+              </g>
+              <g class="catch-front">
+                <path d="M125 61H204v7l-79 13Z" fill="#27364c"/>
+                <path d="M127 62h76" stroke="#fb8a38" stroke-width="3"/>
+                <path d="m134 66 9 8 8-8 9 5 8-5 8 3 8-3" fill="none" stroke="#77879a" stroke-width="2"/>
+              </g>
+              <circle cx="125" cy="68" r="7" fill="#182136" stroke="#718296" stroke-width="2"/>
+              <circle class="caught" cx="109" cy="9" r="4" fill="#60ffaf" stroke="#117655"/>
+            </g>
+          </svg>
+        </div>
+        <h3 class="hobby-title">Rockets</h3>
+        <p class="hobby-tagline">From liftoff to orbit</p>
+      </article>
+    </div>
     </section>
     <!-- =========================================== -->
     <!-- END: Hobbies & Interests                    -->
     <!-- =========================================== -->
 
     <!-- =========================================== -->
-    <!-- START: What Am I Up To Now                  -->
-    <!-- =========================================== -->
-    <section class="now-section">
-      <h2>What Am I Up To Now?</h2>
-      <div class="now-card">
-        <p class="now-intro">Currently focused on — <span>building, training &amp; learning</span></p>
-        <ul class="now-list">
-          <li><i class="fa-solid fa-code" aria-hidden="true"></i> Shipping new features &amp; polishing this portfolio</li>
-          <li><i class="fa-solid fa-dumbbell" aria-hidden="true"></i> Consistent gym grind — strength + discipline</li>
-          <li><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Tracking markets &amp; sharpening investment sense</li>
-        </ul>
-        <p class="now-meta"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> Always watching the next F1 race weekend · Last updated — Aug 2026</p>
+    <!-- START: Books & Podcasts -->
+    <section class="library" id="books-podcasts">
+      <h2>Books &amp; podcasts</h2>
+      <div class="library-grid">
+        <article data-accent="mint">
+          <h3>Books</h3>
+          <button class="book-stack" type="button" aria-label="Show next book">
+            <span class="covers">
+              <img data-slot="0" src="images/psychology-of-money.jpg" alt="" loading="lazy">
+              <img data-slot="1" src="images/atomic-habits.jpg" alt="" loading="lazy">
+              <img data-slot="2" src="images/80-20-principle.jpg" alt="" loading="lazy">
+              <img data-slot="3" src="images/rich-dad-poor-dad.jpg" alt="" loading="lazy">
+              <img data-slot="4" src="images/steve-jobs.jpg" alt="" loading="lazy">
+              <img data-slot="5" src="images/the-everything-store.jpg" alt="" loading="lazy">
+            </span>
+            <span class="book-caption" aria-live="polite">
+              <span>The Psychology of Money<small>Morgan Housel</small></span>
+              <span hidden>Atomic Habits<small>James Clear</small></span>
+              <span hidden>The 80/20 Principle<small>Richard Koch</small></span>
+              <span hidden>Rich Dad Poor Dad<small>Robert T. Kiyosaki</small></span>
+              <span hidden>Steve Jobs<small>Walter Isaacson</small></span>
+              <span hidden>The Everything Store<small>Brad Stone</small></span>
+            </span>
+            <span class="next-book" aria-hidden="true">→</span>
+          </button>
+        </article>
+        <article class="podcasts" data-accent="lavender">
+          <h3>Podcasts</h3>
+          <ul>
+            <li>
+              <a href="https://podcasts.apple.com/us/podcast/waveform-the-mkbhd-podcast/id1474429475" target="_blank" rel="noopener" title="Open in Apple Podcasts">
+                <img src="images/waveform.jpg" alt="" loading="lazy">
+                <span>Waveform: The MKBHD Podcast<small>Marques Brownlee &amp; Andrew Manganelli</small><span class="wave" aria-hidden="true"></span></span>
+                <span class="listen" aria-hidden="true">▶</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://podcasts.apple.com/us/podcast/the-diary-of-a-ceo-with-steven-bartlett/id1291423644" target="_blank" rel="noopener" title="Open in Apple Podcasts">
+                <img src="images/diary-of-a-ceo.jpg" alt="" loading="lazy">
+                <span>The Diary of a CEO<small>Steven Bartlett</small><span class="wave" aria-hidden="true"></span></span>
+                <span class="listen" aria-hidden="true">▶</span>
+              </a>
+            </li>
+          </ul>
+        </article>
       </div>
     </section>
-    <!-- =========================================== -->
-    <!-- END: What Am I Up To Now                    -->
+    <!-- END: Books & Podcasts -->
     <!-- =========================================== -->
 
   </main>
-
   <footer id="footer">
-    <div class="wrapper">
-      <a href="mailto:ramezamr2008@gmail.com" class="icon envelope" aria-label="Email">
-        <div class="tooltip">Email</div>
-        <span><i class="far fa-envelope"></i></span>
-      </a>
-      <a href="https://x.com/ramezibrahimm" target="_blank" rel="noopener noreferrer" class="icon twitter" aria-label="X.com / Twitter">
-        <div class="tooltip">X.com</div>
-        <span><i class="fa-brands fa-x-twitter"></i></span>
-      </a>
-      <a href="https://www.instagram.com/ramezibrahimm/" target="_blank" rel="noopener noreferrer" class="icon instagram" aria-label="Instagram">
-        <div class="tooltip">Instagram</div>
-        <span><i class="fab fa-instagram"></i></span>
-      </a>
-      <a href="https://github.com/Ramez-Ibrahim" target="_blank" rel="noopener noreferrer" class="icon github" aria-label="Github">
-        <div class="tooltip">Github</div>
-        <span><i class="fab fa-github"></i></span>
-      </a>
-      <a href="https://www.linkedin.com/in/ramez-ibrahim-4708721b4/" target="_blank" rel="noopener noreferrer" class="icon linkedin" aria-label="LinkedIn">
-        <div class="tooltip">LinkedIn</div>
-        <span><i class="fab fa-linkedin-in"></i></span>
-      </a>
+    <h2>Get in touch<span>.</span></h2>
+    <a href="mailto:ramezamr2008@gmail.com">ramezamr2008@gmail.com ↗</a>
+    <div class="social">
+      <a href="https://github.com/Ramez-Ibrahim">GitHub</a>
+      <a href="https://www.linkedin.com/in/ramez-ibrahim-a2b342457/">LinkedIn</a>
+      <a href="https://www.instagram.com/ramezibrahimm/">Instagram</a>
+      <a href="https://x.com/ramezibrahimm" aria-label="X"></a>
     </div>
-    <div class="credit">
-      <p>Coded Line by Line — Ramez Ibrahim <a href="https://github.com/Ramez-Ibrahim" target="_blank" rel="noopener noreferrer"></a></p>
+    <div class="row">
+      <small>Coded line by line by Ramez Ibrahim</small>
+      <a class="source-link" href="https://github.com/Ramez-Ibrahim/ramez-ibrahim.github.io">View source ↗</a>
+      <a href="#">Back to top ↑</a>
     </div>
   </footer>
-
-  <script src="aboutme.js"></script>
-    <script src="scripts.js"></script>
+  <script type="application/json" id="data/github-repos.json">{"generatedAt":"2026-12-27T11:36:05.298Z","repos":[{"name":"RoomMate","description":null,"html_url":"https://github.com/Ramez-Ibrahim/RoomMate","language":"Python","stargazers_count":0,"pushed_at":"2026-12-28T14:45:37Z"},{"name":"BoringNotch-Island","description":"My compact redesign of Boring Notch for macOS, with a live music waveform, podcast controls, AirPods battery readings and charging animations.","html_url":"https://github.com/Ramez-Ibrahim/BoringNotch-Island","language":"Swift","stargazers_count":0,"pushed_at":"2026-12-27T06:41:17Z"},{"name":"F1","description":null,"html_url":"https://github.com/Ramez-Ibrahim/F1","language":"Python","stargazers_count":0,"pushed_at":"2026-12-08T13:44:04Z"},{"name":"TreasureHunt_Qt_Starter","description":"Educational Qt Widgets treasure hunt game starter for CSCE 1001","html_url":"https://github.com/Ramez-Ibrahim/TreasureHunt_Qt_Starter","language":"C++","stargazers_count":0,"pushed_at":"2026-11-19T08:52:28Z"},{"name":"ramez-ibrahim.github.io","description":null,"html_url":"https://github.com/Ramez-Ibrahim/ramez-ibrahim.github.io","language":"JavaScript","stargazers_count":0,"pushed_at":"2026-12-27T11:35:48Z"},{"name":"CSCE-1001","description":null,"html_url":"https://github.com/Ramez-Ibrahim/CSCE-1001","language":"C++","stargazers_count":0,"pushed_at":"2026-12-08T13:43:20Z"},{"name":"Calendar","description":"A sleek and intuitive calendar app for managing your schedule, events, and reminders effortlessly 🗓️","html_url":"https://github.com/Ramez-Ibrahim/Calendar","language":"HTML","stargazers_count":2,"pushed_at":"2026-12-08T13:43:40Z"},{"name":"Calculator","description":"Transforms Numbers Into Answers 🧮","html_url":"https://github.com/Ramez-Ibrahim/Calculator","language":"JavaScript","stargazers_count":1,"pushed_at":"2026-12-08T13:42:30Z"},{"name":"Expense-Tracker","description":"This project is simple Expense Tracker App ","html_url":"https://github.com/Ramez-Ibrahim/Expense-Tracker","language":"JavaScript","stargazers_count":0,"pushed_at":"2026-12-08T13:44:41Z"},{"name":"Note-Taking-App","description":null,"html_url":"https://github.com/Ramez-Ibrahim/Note-Taking-App","language":"JavaScript","stargazers_count":0,"pushed_at":"2026-12-08T13:43:56Z"},{"name":"Finance-App","description":"Monitor stock prices and market trends📈📊📉","html_url":"https://github.com/Ramez-Ibrahim/Finance-App","language":"JavaScript","stargazers_count":0,"pushed_at":"2026-12-08T13:47:55Z"},{"name":"Snake-Game","description":"Slithering Fun, Grow, Conquer, Don't Crash 🐍","html_url":"https://github.com/Ramez-Ibrahim/Snake-Game","language":"Python","stargazers_count":0,"pushed_at":"2026-12-08T13:47:49Z"},{"name":"Weather-App","description":"Get real-time weather updates and forecasts ⛅","html_url":"https://github.com/Ramez-Ibrahim/Weather-App","language":"JavaScript","stargazers_count":0,"pushed_at":"2026-12-08T13:48:06Z"},{"name":"CS50x","description":"A journal of my cs50x adventure 💡🐤","html_url":"https://github.com/Ramez-Ibrahim/CS50x","language":"C","stargazers_count":0,"pushed_at":"2026-12-08T13:43:29Z"},{"name":"Todo-App","description":null,"html_url":"https://github.com/Ramez-Ibrahim/Todo-App","language":"CSS","stargazers_count":0,"pushed_at":"2026-12-08T13:44:56Z"},{"name":"CodeCave","description":null,"html_url":"https://github.com/Ramez-Ibrahim/CodeCave","language":"JavaScript","stargazers_count":0,"pushed_at":"2026-12-08T13:43:04Z"},{"name":"ElonMuskWebsite","description":null,"html_url":"https://github.com/Ramez-Ibrahim/ElonMuskWebsite","language":"HTML","stargazers_count":0,"pushed_at":"2026-12-08T14:00:59Z"},{"name":"Rock-Paper-Scissors","description":null,"html_url":"https://github.com/Ramez-Ibrahim/Rock-Paper-Scissors","language":"CSS","stargazers_count":0,"pushed_at":"2026-12-08T13:48:02Z"},{"name":"Dino-Game","description":null,"html_url":"https://github.com/Ramez-Ibrahim/Dino-Game","language":"CSS","stargazers_count":0,"pushed_at":"2026-12-08T13:43:25Z"},{"name":"Web-Scraper","description":null,"html_url":"https://github.com/Ramez-Ibrahim/Web-Scraper","language":"JavaScript","stargazers_count":0,"pushed_at":"2026-12-08T13:48:12Z"},{"name":"Robot-Barista","description":null,"html_url":"https://github.com/Ramez-Ibrahim/Robot-Barista","language":null,"stargazers_count":0,"pushed_at":"2026-12-08T13:44:52Z"},{"name":"Crypto-Tracker","description":null,"html_url":"https://github.com/Ramez-Ibrahim/Crypto-Tracker","language":null,"stargazers_count":0,"pushed_at":"2026-12-08T13:43:55Z"},{"name":"E-Commerce-Store","description":null,"html_url":"https://github.com/Ramez-Ibrahim/E-Commerce-Store","language":null,"stargazers_count":0,"pushed_at":"2026-12-08T13:43:03Z"}],"languageTotals":{"Swift":784929,"Shell":12549,"Perl":7940,"Python":44511,"Metal":412,"C++":30482,"QMake":146,"JavaScript":753716,"CSS":242911,"HTML":185385,"C":4793}}</script>
+  <script type="application/json" id="data/github-contributions.json">{"generatedAt":"2026-12-30T10:03:22.559895+00:00","lifetimeContributions":1398,"lastYearTotalContributions":119,"weeks":[[{"date":"2025-12-28","count":0,"level":0},{"date":"2025-12-29","count":0,"level":0},{"date":"2025-12-30","count":0,"level":0},{"date":"2025-12-31","count":0,"level":0},{"date":"2026-01-01","count":0,"level":0},{"date":"2026-01-02","count":0,"level":0},{"date":"2026-01-03","count":0,"level":0}],[{"date":"2026-01-04","count":0,"level":0},{"date":"2026-01-05","count":0,"level":0},{"date":"2026-01-06","count":0,"level":0},{"date":"2026-01-07","count":0,"level":0},{"date":"2026-01-08","count":0,"level":0},{"date":"2026-01-09","count":0,"level":0},{"date":"2026-01-10","count":0,"level":0}],[{"date":"2026-01-11","count":0,"level":0},{"date":"2026-01-12","count":0,"level":0},{"date":"2026-01-13","count":0,"level":0},{"date":"2026-01-14","count":0,"level":0},{"date":"2026-01-15","count":0,"level":0},{"date":"2026-01-16","count":0,"level":0},{"date":"2026-01-17","count":0,"level":0}],[{"date":"2026-01-18","count":0,"level":0},{"date":"2026-01-19","count":0,"level":0},{"date":"2026-01-20","count":0,"level":0},{"date":"2026-01-21","count":0,"level":0},{"date":"2026-01-22","count":0,"level":0},{"date":"2026-01-23","count":0,"level":0},{"date":"2026-01-24","count":0,"level":0}],[{"date":"2026-01-25","count":0,"level":0},{"date":"2026-01-26","count":0,"level":0},{"date":"2026-01-27","count":0,"level":0},{"date":"2026-01-28","count":0,"level":0},{"date":"2026-01-29","count":0,"level":0},{"date":"2026-01-30","count":0,"level":0},{"date":"2026-01-31","count":0,"level":0}],[{"date":"2026-02-01","count":0,"level":0},{"date":"2026-02-02","count":0,"level":0},{"date":"2026-02-03","count":0,"level":0},{"date":"2026-02-04","count":0,"level":0},{"date":"2026-02-05","count":0,"level":0},{"date":"2026-02-06","count":0,"level":0},{"date":"2026-02-07","count":0,"level":0}],[{"date":"2026-02-08","count":0,"level":0},{"date":"2026-02-09","count":0,"level":0},{"date":"2026-02-10","count":0,"level":0},{"date":"2026-02-11","count":0,"level":0},{"date":"2026-02-12","count":0,"level":0},{"date":"2026-02-13","count":0,"level":0},{"date":"2026-02-14","count":0,"level":0}],[{"date":"2026-02-15","count":0,"level":0},{"date":"2026-02-16","count":0,"level":0},{"date":"2026-02-17","count":0,"level":0},{"date":"2026-02-18","count":0,"level":0},{"date":"2026-02-19","count":0,"level":0},{"date":"2026-02-20","count":0,"level":0},{"date":"2026-02-21","count":0,"level":0}],[{"date":"2026-02-22","count":0,"level":0},{"date":"2026-02-23","count":0,"level":0},{"date":"2026-02-24","count":0,"level":0},{"date":"2026-02-25","count":0,"level":0},{"date":"2026-02-26","count":0,"level":0},{"date":"2026-02-27","count":0,"level":0},{"date":"2026-02-28","count":0,"level":0}],[{"date":"2026-03-01","count":0,"level":0},{"date":"2026-03-02","count":0,"level":0},{"date":"2026-03-03","count":0,"level":0},{"date":"2026-03-04","count":0,"level":0},{"date":"2026-03-05","count":0,"level":0},{"date":"2026-03-06","count":0,"level":0},{"date":"2026-03-07","count":0,"level":0}],[{"date":"2026-03-08","count":0,"level":0},{"date":"2026-03-09","count":0,"level":0},{"date":"2026-03-10","count":0,"level":0},{"date":"2026-03-11","count":0,"level":0},{"date":"2026-03-12","count":0,"level":0},{"date":"2026-03-13","count":0,"level":0},{"date":"2026-03-14","count":0,"level":0}],[{"date":"2026-03-15","count":0,"level":0},{"date":"2026-03-16","count":0,"level":0},{"date":"2026-03-17","count":0,"level":0},{"date":"2026-03-18","count":0,"level":0},{"date":"2026-03-19","count":0,"level":0},{"date":"2026-03-20","count":0,"level":0},{"date":"2026-03-21","count":0,"level":0}],[{"date":"2026-03-22","count":0,"level":0},{"date":"2026-03-23","count":0,"level":0},{"date":"2026-03-24","count":0,"level":0},{"date":"2026-03-25","count":0,"level":0},{"date":"2026-03-26","count":0,"level":0},{"date":"2026-03-27","count":0,"level":0},{"date":"2026-03-28","count":0,"level":0}],[{"date":"2026-03-29","count":0,"level":0},{"date":"2026-03-30","count":0,"level":0},{"date":"2026-03-31","count":0,"level":0},{"date":"2026-04-01","count":0,"level":0},{"date":"2026-04-02","count":0,"level":0},{"date":"2026-04-03","count":0,"level":0},{"date":"2026-04-04","count":0,"level":0}],[{"date":"2026-04-05","count":0,"level":0},{"date":"2026-04-06","count":0,"level":0},{"date":"2026-04-07","count":0,"level":0},{"date":"2026-04-08","count":0,"level":0},{"date":"2026-04-09","count":0,"level":0},{"date":"2026-04-10","count":0,"level":0},{"date":"2026-04-11","count":0,"level":0}],[{"date":"2026-04-12","count":0,"level":0},{"date":"2026-04-13","count":0,"level":0},{"date":"2026-04-14","count":0,"level":0},{"date":"2026-04-15","count":0,"level":0},{"date":"2026-04-16","count":0,"level":0},{"date":"2026-04-17","count":0,"level":0},{"date":"2026-04-18","count":0,"level":0}],[{"date":"2026-04-19","count":0,"level":0},{"date":"2026-04-20","count":0,"level":0},{"date":"2026-04-21","count":0,"level":0},{"date":"2026-04-22","count":0,"level":0},{"date":"2026-04-23","count":0,"level":0},{"date":"2026-04-24","count":0,"level":0},{"date":"2026-04-25","count":0,"level":0}],[{"date":"2026-04-26","count":0,"level":0},{"date":"2026-04-27","count":0,"level":0},{"date":"2026-04-28","count":0,"level":0},{"date":"2026-04-29","count":0,"level":0},{"date":"2026-04-30","count":0,"level":0},{"date":"2026-05-01","count":0,"level":0},{"date":"2026-05-02","count":0,"level":0}],[{"date":"2026-05-03","count":0,"level":0},{"date":"2026-05-04","count":0,"level":0},{"date":"2026-05-05","count":0,"level":0},{"date":"2026-05-06","count":0,"level":0},{"date":"2026-05-07","count":0,"level":0},{"date":"2026-05-08","count":0,"level":0},{"date":"2026-05-09","count":0,"level":0}],[{"date":"2026-05-10","count":0,"level":0},{"date":"2026-05-11","count":0,"level":0},{"date":"2026-05-12","count":0,"level":0},{"date":"2026-05-13","count":0,"level":0},{"date":"2026-05-14","count":0,"level":0},{"date":"2026-05-15","count":0,"level":0},{"date":"2026-05-16","count":0,"level":0}],[{"date":"2026-05-17","count":0,"level":0},{"date":"2026-05-18","count":0,"level":0},{"date":"2026-05-19","count":0,"level":0},{"date":"2026-05-20","count":0,"level":0},{"date":"2026-05-21","count":2,"level":2},{"date":"2026-05-22","count":5,"level":3},{"date":"2026-05-23","count":2,"level":2}],[{"date":"2026-05-24","count":0,"level":0},{"date":"2026-05-25","count":0,"level":0},{"date":"2026-05-26","count":0,"level":0},{"date":"2026-05-27","count":0,"level":0},{"date":"2026-05-28","count":0,"level":0},{"date":"2026-05-29","count":0,"level":0},{"date":"2026-05-30","count":0,"level":0}],[{"date":"2026-05-31","count":0,"level":0},{"date":"2026-06-01","count":0,"level":0},{"date":"2026-06-02","count":1,"level":1},{"date":"2026-06-03","count":1,"level":1},{"date":"2026-06-04","count":0,"level":0},{"date":"2026-06-05","count":0,"level":0},{"date":"2026-06-06","count":0,"level":0}],[{"date":"2026-06-07","count":0,"level":0},{"date":"2026-06-08","count":9,"level":4},{"date":"2026-06-09","count":3,"level":2},{"date":"2026-06-10","count":0,"level":0},{"date":"2026-06-11","count":5,"level":3},{"date":"2026-06-12","count":0,"level":0},{"date":"2026-06-13","count":0,"level":0}],[{"date":"2026-06-14","count":0,"level":0},{"date":"2026-06-15","count":0,"level":0},{"date":"2026-06-16","count":4,"level":3},{"date":"2026-06-17","count":0,"level":0},{"date":"2026-06-18","count":5,"level":3},{"date":"2026-06-19","count":1,"level":1},{"date":"2026-06-20","count":0,"level":0}],[{"date":"2026-06-21","count":0,"level":0},{"date":"2026-06-22","count":0,"level":0},{"date":"2026-06-23","count":0,"level":0},{"date":"2026-06-24","count":0,"level":0},{"date":"2026-06-25","count":0,"level":0},{"date":"2026-06-26","count":0,"level":0},{"date":"2026-06-27","count":0,"level":0}],[{"date":"2026-06-28","count":0,"level":0},{"date":"2026-06-29","count":0,"level":0},{"date":"2026-06-30","count":0,"level":0},{"date":"2026-07-01","count":0,"level":0},{"date":"2026-07-02","count":0,"level":0},{"date":"2026-07-03","count":0,"level":0},{"date":"2026-07-04","count":0,"level":0}],[{"date":"2026-07-05","count":0,"level":0},{"date":"2026-07-06","count":0,"level":0},{"date":"2026-07-07","count":0,"level":0},{"date":"2026-07-08","count":0,"level":0},{"date":"2026-07-09","count":0,"level":0},{"date":"2026-07-10","count":0,"level":0},{"date":"2026-07-11","count":0,"level":0}],[{"date":"2026-07-12","count":0,"level":0},{"date":"2026-07-13","count":0,"level":0},{"date":"2026-07-14","count":0,"level":0},{"date":"2026-07-15","count":0,"level":0},{"date":"2026-07-16","count":0,"level":0},{"date":"2026-07-17","count":0,"level":0},{"date":"2026-07-18","count":0,"level":0}],[{"date":"2026-07-19","count":0,"level":0},{"date":"2026-07-20","count":0,"level":0},{"date":"2026-07-21","count":0,"level":0},{"date":"2026-07-22","count":0,"level":0},{"date":"2026-07-23","count":0,"level":0},{"date":"2026-07-24","count":0,"level":0},{"date":"2026-07-25","count":0,"level":0}],[{"date":"2026-07-26","count":0,"level":0},{"date":"2026-07-27","count":0,"level":0},{"date":"2026-07-28","count":0,"level":0},{"date":"2026-07-29","count":0,"level":0},{"date":"2026-07-30","count":0,"level":0},{"date":"2026-07-31","count":0,"level":0},{"date":"2026-08-01","count":1,"level":1}],[{"date":"2026-08-02","count":1,"level":1},{"date":"2026-08-03","count":1,"level":1},{"date":"2026-08-04","count":0,"level":0},{"date":"2026-08-05","count":0,"level":0},{"date":"2026-08-06","count":0,"level":0},{"date":"2026-08-07","count":0,"level":0},{"date":"2026-08-08","count":0,"level":0}],[{"date":"2026-08-09","count":0,"level":0},{"date":"2026-08-10","count":0,"level":0},{"date":"2026-08-11","count":0,"level":0},{"date":"2026-08-12","count":0,"level":0},{"date":"2026-08-13","count":0,"level":0},{"date":"2026-08-14","count":0,"level":0},{"date":"2026-08-15","count":1,"level":1}],[{"date":"2026-08-16","count":0,"level":0},{"date":"2026-08-17","count":0,"level":0},{"date":"2026-08-18","count":4,"level":3},{"date":"2026-08-19","count":0,"level":0},{"date":"2026-08-20","count":2,"level":2},{"date":"2026-08-21","count":0,"level":0},{"date":"2026-08-22","count":0,"level":0}],[{"date":"2026-08-23","count":0,"level":0},{"date":"2026-08-24","count":0,"level":0},{"date":"2026-08-25","count":0,"level":0},{"date":"2026-08-26","count":1,"level":1},{"date":"2026-08-27","count":0,"level":0},{"date":"2026-08-28","count":2,"level":2},{"date":"2026-08-29","count":0,"level":0}],[{"date":"2026-08-30","count":0,"level":0},{"date":"2026-08-31","count":0,"level":0},{"date":"2026-09-01","count":0,"level":0},{"date":"2026-09-02","count":0,"level":0},{"date":"2026-09-03","count":0,"level":0},{"date":"2026-09-04","count":0,"level":0},{"date":"2026-09-05","count":0,"level":0}],[{"date":"2026-09-06","count":0,"level":0},{"date":"2026-09-07","count":0,"level":0},{"date":"2026-09-08","count":0,"level":0},{"date":"2026-09-09","count":0,"level":0},{"date":"2026-09-10","count":0,"level":0},{"date":"2026-09-11","count":0,"level":0},{"date":"2026-09-12","count":0,"level":0}],[{"date":"2026-09-13","count":0,"level":0},{"date":"2026-09-14","count":0,"level":0},{"date":"2026-09-15","count":0,"level":0},{"date":"2026-09-16","count":0,"level":0},{"date":"2026-09-17","count":0,"level":0},{"date":"2026-09-18","count":0,"level":0},{"date":"2026-09-19","count":0,"level":0}],[{"date":"2026-09-20","count":0,"level":0},{"date":"2026-09-21","count":0,"level":0},{"date":"2026-09-22","count":0,"level":0},{"date":"2026-09-23","count":0,"level":0},{"date":"2026-09-24","count":0,"level":0},{"date":"2026-09-25","count":1,"level":1},{"date":"2026-09-26","count":3,"level":2}],[{"date":"2026-09-27","count":0,"level":0},{"date":"2026-09-28","count":0,"level":0},{"date":"2026-09-29","count":0,"level":0},{"date":"2026-09-30","count":0,"level":0},{"date":"2026-10-01","count":1,"level":1},{"date":"2026-10-02","count":0,"level":0},{"date":"2026-10-03","count":0,"level":0}],[{"date":"2026-10-04","count":0,"level":0},{"date":"2026-10-05","count":0,"level":0},{"date":"2026-10-06","count":0,"level":0},{"date":"2026-10-07","count":1,"level":1},{"date":"2026-10-08","count":0,"level":0},{"date":"2026-10-09","count":1,"level":1},{"date":"2026-10-10","count":0,"level":0}],[{"date":"2026-10-11","count":0,"level":0},{"date":"2026-10-12","count":1,"level":1},{"date":"2026-10-13","count":0,"level":0},{"date":"2026-10-14","count":0,"level":0},{"date":"2026-10-15","count":0,"level":0},{"date":"2026-10-16","count":0,"level":0},{"date":"2026-10-17","count":0,"level":0}],[{"date":"2026-10-18","count":0,"level":0},{"date":"2026-10-19","count":0,"level":0},{"date":"2026-10-20","count":0,"level":0},{"date":"2026-10-21","count":0,"level":0},{"date":"2026-10-22","count":0,"level":0},{"date":"2026-10-23","count":0,"level":0},{"date":"2026-10-24","count":0,"level":0}],[{"date":"2026-10-25","count":0,"level":0},{"date":"2026-10-26","count":0,"level":0},{"date":"2026-10-27","count":0,"level":0},{"date":"2026-10-28","count":0,"level":0},{"date":"2026-10-29","count":0,"level":0},{"date":"2026-10-30","count":0,"level":0},{"date":"2026-10-31","count":0,"level":0}],[{"date":"2026-11-01","count":0,"level":0},{"date":"2026-11-02","count":0,"level":0},{"date":"2026-11-03","count":0,"level":0},{"date":"2026-11-04","count":0,"level":0},{"date":"2026-11-05","count":0,"level":0},{"date":"2026-11-06","count":0,"level":0},{"date":"2026-11-07","count":0,"level":0}],[{"date":"2026-11-08","count":0,"level":0},{"date":"2026-11-09","count":0,"level":0},{"date":"2026-11-10","count":0,"level":0},{"date":"2026-11-11","count":0,"level":0},{"date":"2026-11-12","count":0,"level":0},{"date":"2026-11-13","count":0,"level":0},{"date":"2026-11-14","count":0,"level":0}],[{"date":"2026-11-15","count":0,"level":0},{"date":"2026-11-16","count":0,"level":0},{"date":"2026-11-17","count":0,"level":0},{"date":"2026-11-18","count":0,"level":0},{"date":"2026-11-19","count":7,"level":4},{"date":"2026-11-20","count":0,"level":0},{"date":"2026-11-21","count":0,"level":0}],[{"date":"2026-11-22","count":0,"level":0},{"date":"2026-11-23","count":0,"level":0},{"date":"2026-11-24","count":0,"level":0},{"date":"2026-11-25","count":0,"level":0},{"date":"2026-11-26","count":0,"level":0},{"date":"2026-11-27","count":0,"level":0},{"date":"2026-11-28","count":0,"level":0}],[{"date":"2026-11-29","count":0,"level":0},{"date":"2026-11-30","count":0,"level":0},{"date":"2026-12-01","count":0,"level":0},{"date":"2026-12-02","count":0,"level":0},{"date":"2026-12-03","count":0,"level":0},{"date":"2026-12-04","count":0,"level":0},{"date":"2026-12-05","count":1,"level":1}],[{"date":"2026-12-06","count":0,"level":0},{"date":"2026-12-07","count":0,"level":0},{"date":"2026-12-08","count":16,"level":4},{"date":"2026-12-09","count":0,"level":0},{"date":"2026-12-10","count":0,"level":0},{"date":"2026-12-11","count":0,"level":0},{"date":"2026-12-12","count":0,"level":0}],[{"date":"2026-12-13","count":0,"level":0},{"date":"2026-12-14","count":0,"level":0},{"date":"2026-12-15","count":0,"level":0},{"date":"2026-12-16","count":0,"level":0},{"date":"2026-12-17","count":0,"level":0},{"date":"2026-12-18","count":0,"level":0},{"date":"2026-12-19","count":0,"level":0}],[{"date":"2026-12-20","count":0,"level":0},{"date":"2026-12-21","count":0,"level":0},{"date":"2026-12-22","count":0,"level":0},{"date":"2026-12-23","count":0,"level":0},{"date":"2026-12-24","count":0,"level":0},{"date":"2026-12-25","count":0,"level":0},{"date":"2026-12-26","count":2,"level":2}],[{"date":"2026-12-27","count":4,"level":3},{"date":"2026-12-28","count":30,"level":4},{"date":"2026-12-29","count":0,"level":0},{"date":"2026-12-30","count":0,"level":0}]]}</script>
+  <script src="activity.js?v=stats-1"></script>
+  <script src="aboutme.js?v=flight-1"></script>
+  <script src="scripts.js?v=gym-3"></script>
 </body>
 </html>

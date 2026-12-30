@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <defs>
+    <linearGradient id="red" x2="0" y2="1">
+      <stop stop-color="#ff7861"/><stop offset=".08" stop-color="#e8171c"/>
+      <stop offset=".32" stop-color="#b10813"/><stop offset=".44" stop-color="#ff463b"/>
+      <stop offset=".51" stop-color="#ff1c20"/><stop offset=".7" stop-color="#dc0612"/>
+      <stop offset=".91" stop-color="#89020d"/><stop offset="1" stop-color="#390413"/>
+    </linearGradient>
+    <linearGradient id="sky" x2=".25" y2="1">
+      <stop stop-color="#17202d"/><stop offset=".45" stop-color="#53677b"/>
+      <stop offset=".51" stop-color="#384659"/><stop offset="1" stop-color="#0a0e18"/>
+    </linearGradient>
+    <linearGradient id="steel" x2=".35" y2="1">
+      <stop stop-color="white"/><stop offset=".34" stop-color="#b9c1ce"/><stop offset=".6" stop-color="#505863"/><stop offset="1" stop-color="#d3dbe3"/>
+    </linearGradient>
+    <radialGradient id="flare" cx=".5" cy="1" r=".52" gradientTransform="translate(0 -1) scale(1 2)">
+      <stop offset=".56" stop-color="#71000a" stop-opacity=".35"/><stop offset=".74" stop-color="#ff1418" stop-opacity=".5"/>
+      <stop offset=".81" stop-color="#ff7970" stop-opacity=".72"/><stop offset="1" stop-color="#ff3225" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rubber">
+      <stop offset=".78" stop-color="#030508"/><stop offset=".89" stop-color="#282930"/><stop offset="1" stop-color="#08090c"/>
+    </radialGradient>
+    <radialGradient id="shadow">
+      <stop stop-opacity=".6"/><stop offset="1" stop-opacity="0"/>
+    </radialGradient>
+    <path id="spoke" d="M-1.8-2-4-18h1.5L0-8 2.5-18H4L1.8-2Z"/>
+    <g id="wheel">
+      <circle r="25" fill="url(#rubber)"/>
+      <circle r="19.4" fill="#101119" stroke="url(#steel)" stroke-width="1.6"/>
+      <circle r="14.9" fill="#555961" stroke="#888d94"/>
+      <circle r="12.4" stroke="#171921" stroke-width="1.5" stroke-dasharray="1 3" fill="none"/>
+      <path d="M-11-9Q-17-1-12 8" fill="none" stroke="#ffb211" stroke-width="5"/>
+      <g fill="url(#steel)" stroke="#161a20" stroke-width=".55">
+        <use href="#spoke"/><use href="#spoke" transform="rotate(36)"/>
+        <use href="#spoke" transform="rotate(72)"/><use href="#spoke" transform="rotate(108)"/>
+        <use href="#spoke" transform="rotate(144)"/><use href="#spoke" transform="rotate(180)"/>
+        <use href="#spoke" transform="rotate(216)"/><use href="#spoke" transform="rotate(252)"/>
+        <use href="#spoke" transform="rotate(288)"/><use href="#spoke" transform="rotate(324)"/>
+      </g>
+      <circle r="5" fill="#26282e" stroke="#aaaeb4"/><circle r="2.3" fill="#e0b464"/>
+    </g>
+  </defs>
+  <ellipse cx="159" cy="137" rx="150" ry="9" fill="url(#shadow)"/>
+  <path d="M24 93H289l4 29-32 4H56l-32-7Z" fill="#0b0910"/>
+  <path fill="url(#red)" stroke="#800816" stroke-width="1.1" d="M17 104Q14 94 22 89L20 72Q20 69 23 70C38 76 47 74 60 68C84 56 107 43 134 42C168 40 187 51 222 77C246 79 270 82 285 94L298 105 301 120Q296 124 271 124C275 77 212 77 217 124H105C109 76 45 76 49 123L26 118Q16 115 17 104Z"/>
+  <!-- The ducktail is part of the rear deck contour. -->
+  <path d="M21 72Q36 78 53 72Q40 80 22 78Z" fill="#a00712"/>
+  <path d="M22 71Q38 77 52 72" stroke="#ffb4a8" stroke-width="1.1" fill="none"/>
+  <!-- Reflections over the rear haunch and raised front fender. -->
+  <path d="M30 112V69H124V112Z" fill="url(#flare)"/>
+  <path d="M23 82Q72 63 106 78Q76 67 23 83" fill="#ffb2a4"/>
+  <path d="M205 112V80H283V112Z" fill="url(#flare)"/>
+  <path d="M211 91Q247 68 279 92Q250 71 211 92" fill="#ffb9ac"/>
+  <path d="M57 70Q106 34 157 44Q108 38 57 70M204 67l18 11 30 3-29-1Z" fill="#fff0e6"/>
+  <!-- Coupe greenhouse, pillars, door seams and mirror. -->
+  <path d="M64 71Q109 43 146 46Q172 46 217 79L113 77Z" fill="#0b0d13" stroke="#89020d" stroke-width="1.5"/>
+  <path d="M73 70Q96 56 122 51L119 75ZM130 50Q164 41 206 76L127 75Z" fill="url(#sky)"/>
+  <path d="M130 50Q160 43 185 63Q151 50 129 61ZM82 68Q101 57 121 53L120 58Z" fill="#d3e6ff" opacity=".28"/>
+  <path d="M65 72 116 78 215 80M191 63l16 13" fill="none" stroke="#e7eef7" stroke-width=".85" opacity=".8"/>
+  <path d="M124 77q-6 18 1 39h76q7-20 3-36" fill="none" stroke="#730010" stroke-width=".9"/>
+  <path d="M106 89Q161 80 219 86L202 89Q158 87 106 89" fill="#ff8e86" opacity=".65"/>
+  <path d="M130 88h12" stroke="#6c0009" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M130 87h11" stroke="#ffaaa3" stroke-linecap="round"/>
+  <path d="M110 116Q171 119 212 103L205 117Z" fill="#ff3028" opacity=".65"/>
+  <path d="m106 120 109-2-4 4H108Z" fill="#ee2228"/>
+  <path d="m198 82-6-8 10 1 1 7" fill="#191724"/>
+  <path d="M187 74q0-8 14-5l3 5q-10 5-17 0" fill="url(#red)" stroke="#67000a"/>
+  <path d="M189 71q5-3 11-1" stroke="#ffc4ab" fill="none"/>
+  <!-- Lamp lenses and lower intakes. -->
+  <path d="M21 82 58 80 48 86 22 88Z" fill="#500419"/>
+  <path d="M22 84 53 82" stroke="#ff6f64" stroke-width="2"/>
+  <path d="M17 101h20l-4 9-15-2M23 114l23 4 1 4-21-4Z" fill="#201623"/>
+  <path d="M268 86Q280 85 290 99Q277 102 268 86Z" fill="url(#steel)" stroke="#282431" stroke-width="1.6"/>
+  <path d="M271 88q6 0 15 9-10-2-15-9" fill="#f5fcff"/>
+  <path d="M274 105 298 107 300 119 276 120Z" fill="#120f17"/>
+  <path d="M277 109h17m-16 4h15m-14 4h13" stroke="#45414b"/>
+  <path d="M275 103h16" stroke="#fff4de" stroke-width="2"/>
+  <path d="M272 123l30-3" stroke="#211924" stroke-width="3"/>
+  <path fill="#100d16" d="M50 116a27 27 0 0 1 54 0ZM218 116a26 26 0 0 1 52 0Z"/>
+  <use href="#wheel" x="77" y="116"/>
+  <use href="#wheel" x="244" y="116" transform="translate(9.76 4.64) scale(.96)"/>
+</svg>

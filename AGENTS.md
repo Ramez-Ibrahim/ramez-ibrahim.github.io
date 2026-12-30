@@ -7,7 +7,7 @@ Static personal portfolio site (HTML + CSS + vanilla JS). No build step or packa
 - `index.*`, `projects.*`, `certifications.*`, `aboutme.*`: one feature per top-level page set.
 - `styles.css` (shared styling) and `scripts.js` (shared behavior) are loaded by every page.
 - `images/`: site assets and screenshots. `logos/`: technology logos. `loader.gif`/`loaderD.webp` are unused leftovers from the old gif preloader.
-- `lightbox.css` + `lightbox-plus-jquery.js`: bundled jQuery + lightbox plugin, used only by `certifications.html`. `lightbox.js` is an empty leftover — ignore it.
+- Certificate previews use a native dialog in `certifications.js` and `certifications.css`. The old lightbox files are unused.
 - `GEMINI.md`: more detailed companion doc (features, TODOs).
 
 Keep new page-specific code next to its page; put reusable behavior in `scripts.js` and reusable visual rules in `styles.css`.
@@ -19,7 +19,7 @@ Keep new page-specific code next to its page; put reusable behavior in `scripts.
 
 ## Key conventions & gotchas
 
-- Theme: `scripts.js` toggles `body.dark`, persisted in `localStorage["mode"]`. Put dark-mode CSS under `.dark`.
+- Theme: `scripts.js` toggles `html.dark`, persisted in `localStorage["mode"]`. Put dark-mode CSS under `.dark`.
 - Every page needs a `<div id="preloader">` (containing the `.container`/`.box` animation markup) and a `scripts.js` include; scripts.js owns navigation, hamburger menu, theme, preloader, and scroll animations. Page-specific JS is loaded *before* scripts.js. Preloader styles live only in `styles.css`.
 - The typewriter effect exists twice (`initTypewriter` in scripts.js and a copy in projects.js); don't add a third implementation.
 - `certifications.html` loads `index.css`, `projects.css`, and `certifications.css` together, so page CSS is not strictly isolated.
@@ -27,7 +27,7 @@ Keep new page-specific code next to its page; put reusable behavior in `scripts.
 
 ## Coding Style
 
-Use 2-space indentation. Prefer semantic HTML, descriptive class names, and page-scoped CSS where styles are not shared. Prefer vanilla JS; jQuery is only needed for the existing lightbox. Name new page files consistently, e.g. `contact.html`, `contact.css`, `contact.js`.
+Use 2-space indentation. Prefer semantic HTML, descriptive class names, and page-scoped CSS where styles are not shared. Prefer vanilla JS. Name new page files consistently, e.g. `contact.html`, `contact.css`, `contact.js`.
 
 ## Testing
 
