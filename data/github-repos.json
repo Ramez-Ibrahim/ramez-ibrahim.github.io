@@ -1,61 +1,13 @@
 {
-  "generatedAt": "2026-12-27T11:36:05.298Z",
+  "generatedAt": "2026-12-30T10:13:30.684Z",
   "repos": [
-    {
-      "name": "RoomMate",
-      "description": null,
-      "html_url": "https://github.com/Ramez-Ibrahim/RoomMate",
-      "language": "Python",
-      "stargazers_count": 0,
-      "pushed_at": "2026-12-28T14:45:37Z"
-    },
     {
       "name": "BoringNotch-Island",
       "description": "My compact redesign of Boring Notch for macOS, with a live music waveform, podcast controls, AirPods battery readings and charging animations.",
       "html_url": "https://github.com/Ramez-Ibrahim/BoringNotch-Island",
       "language": "Swift",
       "stargazers_count": 0,
-      "pushed_at": "2026-12-27T06:41:17Z"
-    },
-    {
-      "name": "F1",
-      "description": null,
-      "html_url": "https://github.com/Ramez-Ibrahim/F1",
-      "language": "Python",
-      "stargazers_count": 0,
-      "pushed_at": "2026-12-08T13:44:04Z"
-    },
-    {
-      "name": "TreasureHunt_Qt_Starter",
-      "description": "Educational Qt Widgets treasure hunt game starter for CSCE 1001",
-      "html_url": "https://github.com/Ramez-Ibrahim/TreasureHunt_Qt_Starter",
-      "language": "C++",
-      "stargazers_count": 0,
-      "pushed_at": "2026-11-19T08:52:28Z"
-    },
-    {
-      "name": "ramez-ibrahim.github.io",
-      "description": null,
-      "html_url": "https://github.com/Ramez-Ibrahim/ramez-ibrahim.github.io",
-      "language": "JavaScript",
-      "stargazers_count": 0,
-      "pushed_at": "2026-12-27T11:35:48Z"
-    },
-    {
-      "name": "CSCE-1001",
-      "description": null,
-      "html_url": "https://github.com/Ramez-Ibrahim/CSCE-1001",
-      "language": "C++",
-      "stargazers_count": 0,
-      "pushed_at": "2026-12-08T13:43:20Z"
-    },
-    {
-      "name": "Calendar",
-      "description": "A sleek and intuitive calendar app for managing your schedule, events, and reminders effortlessly 🗓️",
-      "html_url": "https://github.com/Ramez-Ibrahim/Calendar",
-      "language": "HTML",
-      "stargazers_count": 2,
-      "pushed_at": "2026-12-08T13:43:40Z"
+      "pushed_at": "2026-12-28T19:41:46Z"
     },
     {
       "name": "Calculator",
@@ -66,60 +18,12 @@
       "pushed_at": "2026-12-08T13:42:30Z"
     },
     {
-      "name": "Expense-Tracker",
-      "description": "This project is simple Expense Tracker App ",
-      "html_url": "https://github.com/Ramez-Ibrahim/Expense-Tracker",
-      "language": "JavaScript",
-      "stargazers_count": 0,
-      "pushed_at": "2026-12-08T13:44:41Z"
-    },
-    {
-      "name": "Note-Taking-App",
-      "description": null,
-      "html_url": "https://github.com/Ramez-Ibrahim/Note-Taking-App",
-      "language": "JavaScript",
-      "stargazers_count": 0,
-      "pushed_at": "2026-12-08T13:43:56Z"
-    },
-    {
-      "name": "Finance-App",
-      "description": "Monitor stock prices and market trends📈📊📉",
-      "html_url": "https://github.com/Ramez-Ibrahim/Finance-App",
-      "language": "JavaScript",
-      "stargazers_count": 0,
-      "pushed_at": "2026-12-08T13:47:55Z"
-    },
-    {
-      "name": "Snake-Game",
-      "description": "Slithering Fun, Grow, Conquer, Don't Crash 🐍",
-      "html_url": "https://github.com/Ramez-Ibrahim/Snake-Game",
+      "name": "Calendar",
+      "description": "A sleek and intuitive calendar app for managing your schedule, events, and reminders effortlessly 🗓️",
+      "html_url": "https://github.com/Ramez-Ibrahim/Calendar",
       "language": "Python",
-      "stargazers_count": 0,
-      "pushed_at": "2026-12-08T13:47:49Z"
-    },
-    {
-      "name": "Weather-App",
-      "description": "Get real-time weather updates and forecasts ⛅",
-      "html_url": "https://github.com/Ramez-Ibrahim/Weather-App",
-      "language": "JavaScript",
-      "stargazers_count": 0,
-      "pushed_at": "2026-12-08T13:48:06Z"
-    },
-    {
-      "name": "CS50x",
-      "description": "A journal of my cs50x adventure 💡🐤",
-      "html_url": "https://github.com/Ramez-Ibrahim/CS50x",
-      "language": "C",
-      "stargazers_count": 0,
-      "pushed_at": "2026-12-08T13:43:29Z"
-    },
-    {
-      "name": "Todo-App",
-      "description": null,
-      "html_url": "https://github.com/Ramez-Ibrahim/Todo-App",
-      "language": "CSS",
-      "stargazers_count": 0,
-      "pushed_at": "2026-12-08T13:44:56Z"
+      "stargazers_count": 2,
+      "pushed_at": "2026-12-28T10:09:23Z"
     },
     {
       "name": "CodeCave",
@@ -130,20 +34,28 @@
       "pushed_at": "2026-12-08T13:43:04Z"
     },
     {
-      "name": "ElonMuskWebsite",
+      "name": "Crypto-Tracker",
       "description": null,
-      "html_url": "https://github.com/Ramez-Ibrahim/ElonMuskWebsite",
-      "language": "HTML",
+      "html_url": "https://github.com/Ramez-Ibrahim/Crypto-Tracker",
+      "language": null,
       "stargazers_count": 0,
-      "pushed_at": "2026-12-08T14:00:59Z"
+      "pushed_at": "2026-12-08T13:43:55Z"
     },
     {
-      "name": "Rock-Paper-Scissors",
-      "description": null,
-      "html_url": "https://github.com/Ramez-Ibrahim/Rock-Paper-Scissors",
-      "language": "CSS",
+      "name": "CS50x",
+      "description": "A journal of my cs50x adventure 💡🐤",
+      "html_url": "https://github.com/Ramez-Ibrahim/CS50x",
+      "language": "C",
       "stargazers_count": 0,
-      "pushed_at": "2026-12-08T13:48:02Z"
+      "pushed_at": "2026-12-08T13:43:29Z"
+    },
+    {
+      "name": "CSCE-1001",
+      "description": null,
+      "html_url": "https://github.com/Ramez-Ibrahim/CSCE-1001",
+      "language": "C++",
+      "stargazers_count": 0,
+      "pushed_at": "2026-12-08T13:43:20Z"
     },
     {
       "name": "Dino-Game",
@@ -154,12 +66,76 @@
       "pushed_at": "2026-12-08T13:43:25Z"
     },
     {
-      "name": "Web-Scraper",
+      "name": "E-Commerce-Store",
       "description": null,
-      "html_url": "https://github.com/Ramez-Ibrahim/Web-Scraper",
+      "html_url": "https://github.com/Ramez-Ibrahim/E-Commerce-Store",
+      "language": null,
+      "stargazers_count": 0,
+      "pushed_at": "2026-12-08T13:43:03Z"
+    },
+    {
+      "name": "ElonMuskWebsite",
+      "description": null,
+      "html_url": "https://github.com/Ramez-Ibrahim/ElonMuskWebsite",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "pushed_at": "2026-12-08T14:00:59Z"
+    },
+    {
+      "name": "Expense-Tracker",
+      "description": "This project is simple Expense Tracker App ",
+      "html_url": "https://github.com/Ramez-Ibrahim/Expense-Tracker",
       "language": "JavaScript",
       "stargazers_count": 0,
-      "pushed_at": "2026-12-08T13:48:12Z"
+      "pushed_at": "2026-12-08T13:44:41Z"
+    },
+    {
+      "name": "F1",
+      "description": null,
+      "html_url": "https://github.com/Ramez-Ibrahim/F1",
+      "language": "Python",
+      "stargazers_count": 0,
+      "pushed_at": "2026-12-08T13:44:04Z"
+    },
+    {
+      "name": "Finance-App",
+      "description": "Monitor stock prices and market trends📈📊📉",
+      "html_url": "https://github.com/Ramez-Ibrahim/Finance-App",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "pushed_at": "2026-12-08T13:47:55Z"
+    },
+    {
+      "name": "light-dark-mode-portfolio",
+      "description": "A light and dark theme portfolio in HTML, CSS and JS",
+      "html_url": "https://github.com/Ramez-Ibrahim/light-dark-mode-portfolio",
+      "language": null,
+      "stargazers_count": 0,
+      "pushed_at": "2026-12-27T22:28:57Z"
+    },
+    {
+      "name": "Note-Taking-App",
+      "description": null,
+      "html_url": "https://github.com/Ramez-Ibrahim/Note-Taking-App",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "pushed_at": "2026-12-08T13:43:56Z"
+    },
+    {
+      "name": "Personal-Finance-Dashboard",
+      "description": "Track income, expenses and monthly budgets with a Django dashboard and interactive Chart.js visualizations.",
+      "html_url": "https://github.com/Ramez-Ibrahim/Personal-Finance-Dashboard",
+      "language": "Python",
+      "stargazers_count": 0,
+      "pushed_at": "2026-12-28T10:03:51Z"
+    },
+    {
+      "name": "ramez-ibrahim.github.io",
+      "description": null,
+      "html_url": "https://github.com/Ramez-Ibrahim/ramez-ibrahim.github.io",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "pushed_at": "2026-12-30T10:12:52Z"
     },
     {
       "name": "Robot-Barista",
@@ -170,33 +146,73 @@
       "pushed_at": "2026-12-08T13:44:52Z"
     },
     {
-      "name": "Crypto-Tracker",
+      "name": "Rock-Paper-Scissors",
       "description": null,
-      "html_url": "https://github.com/Ramez-Ibrahim/Crypto-Tracker",
-      "language": null,
+      "html_url": "https://github.com/Ramez-Ibrahim/Rock-Paper-Scissors",
+      "language": "CSS",
       "stargazers_count": 0,
-      "pushed_at": "2026-12-08T13:43:55Z"
+      "pushed_at": "2026-12-08T13:48:02Z"
     },
     {
-      "name": "E-Commerce-Store",
+      "name": "RoomMate",
       "description": null,
-      "html_url": "https://github.com/Ramez-Ibrahim/E-Commerce-Store",
-      "language": null,
+      "html_url": "https://github.com/Ramez-Ibrahim/RoomMate",
+      "language": "Python",
       "stargazers_count": 0,
-      "pushed_at": "2026-12-08T13:43:03Z"
+      "pushed_at": "2026-12-28T14:45:37Z"
+    },
+    {
+      "name": "Snake-Game",
+      "description": "Slithering Fun, Grow, Conquer, Don't Crash 🐍",
+      "html_url": "https://github.com/Ramez-Ibrahim/Snake-Game",
+      "language": "Python",
+      "stargazers_count": 0,
+      "pushed_at": "2026-12-08T13:47:49Z"
+    },
+    {
+      "name": "Todo-App",
+      "description": null,
+      "html_url": "https://github.com/Ramez-Ibrahim/Todo-App",
+      "language": "CSS",
+      "stargazers_count": 0,
+      "pushed_at": "2026-12-08T13:44:56Z"
+    },
+    {
+      "name": "TreasureHunt_Qt_Starter",
+      "description": "Educational Qt Widgets treasure hunt game starter for CSCE 1001",
+      "html_url": "https://github.com/Ramez-Ibrahim/TreasureHunt_Qt_Starter",
+      "language": "C++",
+      "stargazers_count": 0,
+      "pushed_at": "2026-11-19T08:52:28Z"
+    },
+    {
+      "name": "Weather-App",
+      "description": "Get real-time weather updates and forecasts ⛅",
+      "html_url": "https://github.com/Ramez-Ibrahim/Weather-App",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "pushed_at": "2026-12-08T13:48:06Z"
+    },
+    {
+      "name": "Web-Scraper",
+      "description": null,
+      "html_url": "https://github.com/Ramez-Ibrahim/Web-Scraper",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "pushed_at": "2026-12-08T13:48:12Z"
     }
   ],
   "languageTotals": {
-    "Swift": 784929,
+    "Swift": 784361,
     "Shell": 12549,
     "Perl": 7940,
-    "Python": 44511,
+    "Python": 159339,
     "Metal": 412,
+    "JavaScript": 756583,
+    "CSS": 264506,
+    "HTML": 259798,
+    "C": 4793,
     "C++": 30482,
-    "QMake": 146,
-    "JavaScript": 753716,
-    "CSS": 242911,
-    "HTML": 185385,
-    "C": 4793
+    "QMake": 146
   }
 }
