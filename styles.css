@@ -9,6 +9,7 @@ body{
 html.dark body{--ink:#f6f9ff;--quiet:#bec9d9;--green:#57eec6;--line:#ffffff29;--surface:#1a212e;--base:#0e131e;color-scheme:dark}
 a{color:inherit;text-decoration:none}
 a:hover{color:var(--green)}
+.link-arrow { flex: none; vertical-align: -.06em; }
 header,main,footer{width:min(86%,1160px);margin-inline:auto}
 .nav-bar,nav,.brand,.row,.social{display:flex;align-items:center}
 header{
