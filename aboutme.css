@@ -677,7 +677,6 @@
 .podcasts a { grid-template-columns: min(28%, 100px) minmax(0, 1fr) auto; min-height: 116px; }
 .podcasts img { width: 100%; border-radius: 14px; box-shadow: 0 5px 12px #10172326; }
 .podcasts li + li { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
-.listen { font-size: 13px; padding-left: 2px; }
 .wave {
   display: flex;
   align-items: center;
