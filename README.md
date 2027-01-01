@@ -4,6 +4,8 @@
 
 A personal portfolio built with HTML, CSS, and vanilla JavaScript. It brings together my software projects, GitHub activity, certificates, and interests. GitHub Pages serves the site directly from `main`.
 
+[Latest release](https://github.com/Ramez-Ibrahim/ramez-ibrahim.github.io/releases/latest) · [MIT license for code](#license) · [Contributing](.github/CONTRIBUTING.md) · [Report a security issue](.github/SECURITY.md)
+
 ## Preview locally
 
 From the repository root, run the following command with Python 3. No dependencies or build step are required.
@@ -47,3 +49,9 @@ For an immediate local refresh, run `python3 -B scripts/contributions.py`. This 
 Run `python3 scripts/check.py` to check local HTML links, fragment targets, CSS assets, saved JSON and creator photos. [Site checks](.github/workflows/checks.yml) also run JavaScript syntax checks on pull requests.
 
 Preview the four main pages on mobile and desktop. Check navigation, certificate previews and both themes. The site follows device appearance until a visitor chooses a theme. Each page declares its color scheme before first paint so Safari can respect that choice.
+
+## License
+
+The [MIT License](LICENSE) applies only to Ramez Ibrahim’s original source code in this repository, including the HTML structure, CSS, JavaScript, Python and workflow code. Keep the copyright and license notice with copies or substantial portions of that code.
+
+The license excludes personal text, résumé, photographs, certificates, artwork, logos, media and data, including content embedded in source files. These materials remain subject to their respective owners’ rights. When adapting this portfolio, replace them with your own content and update the account names and links before publishing.

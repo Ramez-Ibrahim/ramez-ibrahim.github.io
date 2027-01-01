@@ -1,0 +1,22 @@
+name: Report a site problem
+description: Report a broken link, layout issue or unexpected behavior.
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Which page or section is affected?
+      placeholder: About Me, featured repositories
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened?
+      description: Include steps to reproduce the problem, what you expected and what you saw. Remove private information from screenshots.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Device, browser and appearance
+      placeholder: iPhone, Safari, dark mode
