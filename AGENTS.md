@@ -20,7 +20,7 @@ Keep new page-specific code next to its page; put reusable behavior in `scripts.
 ## Key conventions & gotchas
 
 - Theme: `scripts.js` toggles `html.dark`, persisted in `localStorage["mode"]`. Put dark-mode CSS under `.dark`.
-- Keep the color-scheme declaration and early theme initialization in the four main pages in sync. The offline page is standalone.
+- Keep the color-scheme declaration and early theme initialization in the four main pages in sync.
 - Shared navigation, the compact header and theme controls live in `scripts.js`. Page scripts run before it. Load `activity.js` before `index.js` and `aboutme.js`.
 - Keep the certificate gallery's `data-lightbox` attributes. The native preview dialog uses these selectors.
 
