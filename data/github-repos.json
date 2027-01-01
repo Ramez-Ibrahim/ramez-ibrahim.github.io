@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T11:23:13.979Z",
+  "generatedAt": "2027-01-01T21:41:25.297Z",
   "repos": [
     {
       "name": "BoringNotch-Island",
@@ -131,11 +131,11 @@
     },
     {
       "name": "ramez-ibrahim.github.io",
-      "description": null,
+      "description": "Code Cave — Ramez Ibrahim’s personal portfolio featuring software projects, certifications and GitHub activity. Built with HTML, CSS and vanilla JavaScript.",
       "html_url": "https://github.com/Ramez-Ibrahim/ramez-ibrahim.github.io",
       "language": "JavaScript",
       "stargazers_count": 0,
-      "pushed_at": "2027-01-01T01:56:30Z"
+      "pushed_at": "2027-01-01T21:41:11Z"
     },
     {
       "name": "Robot-Barista",
