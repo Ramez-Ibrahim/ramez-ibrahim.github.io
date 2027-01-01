@@ -1,0 +1,22 @@
+name: Site checks
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check local references and saved data
+        run: python3 scripts/check.py
+      - name: Check JavaScript syntax
+        run: |
+          for file in *.js scripts/*.cjs; do
+            node --check "$file"
+          done

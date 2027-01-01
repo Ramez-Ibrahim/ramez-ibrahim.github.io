@@ -6,9 +6,9 @@ Static personal portfolio site (HTML + CSS + vanilla JS). No build step or packa
 
 - `index.*`, `projects.*`, `certifications.*`, `aboutme.*`: one feature per top-level page set.
 - `styles.css` (shared styling) and `scripts.js` (shared behavior) are loaded by every page.
-- `images/`: site assets and screenshots. `logos/`: technology logos. `loader.gif`/`loaderD.webp` are unused leftovers from the old gif preloader.
-- Certificate previews use a native dialog in `certifications.js` and `certifications.css`. The old lightbox files are unused.
-- `GEMINI.md`: more detailed companion doc (features, TODOs).
+- `images/` and `logos/` hold local assets. Certificate previews use a native dialog in `certifications.js` and `certifications.css`.
+- `activity.js` shares contribution logic between Home and About. Both pages use `hobbies.css`.
+- See `README.md` for the workflow schedule, generated files and local preview options.
 
 Keep new page-specific code next to its page; put reusable behavior in `scripts.js` and reusable visual rules in `styles.css`.
 
@@ -20,10 +20,9 @@ Keep new page-specific code next to its page; put reusable behavior in `scripts.
 ## Key conventions & gotchas
 
 - Theme: `scripts.js` toggles `html.dark`, persisted in `localStorage["mode"]`. Put dark-mode CSS under `.dark`.
-- Every page needs a `<div id="preloader">` (containing the `.container`/`.box` animation markup) and a `scripts.js` include; scripts.js owns navigation, hamburger menu, theme, preloader, and scroll animations. Page-specific JS is loaded *before* scripts.js. Preloader styles live only in `styles.css`.
-- The typewriter effect exists twice (`initTypewriter` in scripts.js and a copy in projects.js); don't add a third implementation.
-- `certifications.html` loads `index.css`, `projects.css`, and `certifications.css` together, so page CSS is not strictly isolated.
-- Font Awesome is pulled from a CDN in each page's `<head>`; icons require network access.
+- Keep the color-scheme declaration and early theme initialization in the four main pages in sync. The offline page is standalone.
+- Shared navigation, the compact header and theme controls live in `scripts.js`. Page scripts run before it. Load `activity.js` before `index.js` and `aboutme.js`.
+- Keep the certificate gallery's `data-lightbox` attributes. The native preview dialog uses these selectors.
 
 ## Coding Style
 
@@ -31,7 +30,7 @@ Use 2-space indentation. Prefer semantic HTML, descriptive class names, and page
 
 ## Testing
 
-No automated test framework. Validate manually in a modern browser: desktop and mobile widths, dark and light modes, hamburger navigation, scroll animations, image lightbox behavior, and links between pages. Verify new images load from `images/` or `logos/` with correct relative paths.
+Run `python3 scripts/check.py` before publishing. Validate manually in a modern browser: desktop and mobile widths, dark and light modes, hamburger navigation, scroll animations, certificate dialog behavior, and links between pages. Verify new images load from `images/` or `logos/` with correct relative paths.
 
 ## Commits & PRs
 
